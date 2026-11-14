@@ -1,0 +1,42 @@
+name: Daily French Masterclass
+
+on:
+  schedule:
+    # Runs hour-by-hour from 7:00 AM to 4:00 PM IST (1:30 - 10:30 UTC), plus 9:00 PM IST (15:30 UTC)
+    - cron: '30 1,2,3,4,5,6,7,8,9,10,15 * * *'
+  workflow_dispatch:
+
+jobs:
+  masterclass-dispatch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Execute French Masterclass Dispatcher
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python scripts/daily_french_masterclass.py
+
+      - name: Commit & Push Updated Tracker Progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add french_curriculum_tracker.json assimil_audio_catalog.json assimil_lessons_db.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update curriculum progress [skip ci]" && git push)
