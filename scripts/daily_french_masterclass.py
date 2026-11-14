@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""
+Cloud Masterclass Runner (GitHub Actions / Linux / macOS)
+- Dispatches 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM.
+- Evening Accountability Check-in at 9:00 PM.
+- Works 100% free with 0 AI model usage, using pre-compiled curriculum & local/cached audio.
+"""
+
+import json
+import os
+import sys
+import re
+import subprocess
+from datetime import datetime
+import pytz
+
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "9050585287:AAE4z5C06wR5CBvfacHOuooeHhLJpybiLrk")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "8037176264")
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TRACKER_PATH = os.path.join(BASE_DIR, "french_curriculum_tracker.json")
+CATALOG_PATH = os.path.join(BASE_DIR, "assimil_audio_catalog.json")
+ASSIMIL_DB_PATH = os.path.join(BASE_DIR, "assimil_lessons_db.json")
+PHRASAL_DB_PATH = os.path.join(BASE_DIR, "phrasal_cards_db.json")
+AUDIO_DIR = os.path.join(BASE_DIR, "audio")
+PDF_PATH = os.path.join(BASE_DIR, "assimil_book.pdf")
+
+def safe_html(text):
+    if not text:
+        return ""
+    text = text.replace("-->", "→").replace("->", "→").replace("<--", "←").replace("<-", "←")
+    text = re.sub(r'&(?!(?:amp|lt|gt|quot);)', '&amp;', text)
+    tokens = []
+    def protect(m):
+        tokens.append(m.group(0))
+        return f"___TAG_{len(tokens)-1}___"
+    
+    text = re.sub(r'<\/?(?:b|i|u|s|code|pre|a(?:\s+href=\"[^\"]*\")?)\b[^>]*>', protect, text)
+    text = text.replace('<', '&lt;').replace('>', '&gt;')
+    for i, t in enumerate(tokens):
+        text = text.replace(f"___TAG_{i}___", t)
+    return text
+
+def load_tracker():
+    if os.path.exists(TRACKER_PATH):
+        try:
+            with open(TRACKER_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "current_level": "A0",
+        "max_allowed_level": "A2",
+        "level_locked_until_user_approval": True,
+        "assimil_lesson_index": 0,
+        "phrasal_card_index": 0,
+        "review_status": {
+            "pending_confirmation": False,
+            "chat_cards_reviewed": True,
+            "anki_cards_completed": 0
+        }
+    }
+
+def save_tracker(tracker):
+    with open(TRACKER_PATH, "w", encoding="utf-8") as f:
+        json.dump(tracker, f, indent=2, ensure_ascii=False)
+
+def load_audio_catalog():
+    if os.path.exists(CATALOG_PATH):
+        try:
+            with open(CATALOG_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+def save_audio_catalog(cat):
+    with open(CATALOG_PATH, "w", encoding="utf-8") as f:
+        json.dump(cat, f, indent=2, ensure_ascii=False)
+
+def load_assimil_db():
+    if os.path.exists(ASSIMIL_DB_PATH):
+        try:
+            with open(ASSIMIL_DB_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return []
+
+def load_phrasal_db():
+    if os.path.exists(PHRASAL_DB_PATH):
+        try:
+            with open(PHRASAL_DB_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return []
+
+def get_assimil_lesson(lesson_num):
+    db = load_assimil_db()
+    for item in db:
+        if item.get("num") == lesson_num:
+            return item
+    
+    # Dynamic extraction from PDF
+    try:
+        import pypdf
+        if os.path.exists(PDF_PATH):
+            reader = pypdf.PdfReader(PDF_PATH)
+            toc_text = ""
+            for p in range(2, 6):
+                toc_text += reader.pages[p].extract_text() + "\n"
+
+            toc_lessons = {}
+            for line in toc_text.split("\n"):
+                m = re.search(r'^(.*?)\s+(\d+)\s+(\d+)$', line.strip())
+                if m:
+                    toc_lessons[int(m.group(2))] = (m.group(1).strip(), int(m.group(3)) + 12)
+
+            if lesson_num in toc_lessons:
+                title, pdf_start = toc_lessons[lesson_num]
+                pdf_end = toc_lessons[lesson_num + 1][1] - 1 if (lesson_num + 1) in toc_lessons else pdf_start + 3
+
+                left_pages = [reader.pages[p].extract_text() for p in range(pdf_start, pdf_end + 1) if p % 2 == 1]
+                right_pages = [reader.pages[p].extract_text() for p in range(pdf_start, pdf_end + 1) if p % 2 == 0]
+
+                fr_full = "\n".join(left_pages)
+                en_full = "\n".join(right_pages)
+
+                fr_lines = re.findall(r'(\d+)\s*[-–]\s*(.*?)(?=\n\s*\d+\s*[-–]|\n\s*PRONONCIATION|\n\s*NOTES|\n\s*EXERCICES|\Z)', fr_full, re.DOTALL)
+                en_lines = re.findall(r'(\d+)\s*[-–]\s*(.*?)(?=\n\s*\d+\s*[-–]|\n\s*NOTES|\n\s*EXERCISES|\Z)', en_full, re.DOTALL)
+                en_dict = {int(num_str): text.strip().replace('\n', ' ') for num_str, text in en_lines}
+
+                dialogue = []
+                for num_str, text in fr_lines:
+                    n = int(num_str)
+                    dialogue.append([f"{n} - {text.strip().replace(chr(10), ' ')}", en_dict.get(n, "")])
+
+                pron = []
+                m_p = re.search(r'PRONONCIATION\s*(.*?)(?=\n\s*NOTES|\n\s*EXERCICES|\Z)', fr_full, re.DOTALL)
+                if m_p:
+                    for l in m_p.group(1).strip().split('\n'):
+                        l = l.strip()
+                        if l and not l.isdigit():
+                            pron.append(l)
+
+                notes = []
+                m_n = re.findall(r'(\(\d+\)|\(\*\)|\*)\s*(.*?)(?=\n\s*(?:\(\d+\)|\(\*\)|\*)|EXERCICES|EXERCISES|\Z)', fr_full + '\n' + en_full, re.DOTALL)
+                for n_id, n_txt in m_n:
+                    clean_n = n_txt.strip().replace('\n', ' ')
+                    if len(clean_n) > 20:
+                        notes.append(f"{n_id} {clean_n}")
+
+                exercises = []
+                m_e = re.search(r'EXERCICES\s*(.*?)(?=\n\s*EXERCICE\s*[-–]|\n\s*Notes personnelles|\n\s*Fill in|\Z)', fr_full, re.DOTALL)
+                if m_e:
+                    for ex in re.findall(r'(\d+\.\s*.*?)(?=\s*\d+\.|\Z)', m_e.group(1).strip(), re.DOTALL):
+                        exercises.append(ex.strip().replace('\n', ' '))
+
+                les_data = {
+                    "num": lesson_num,
+                    "french_title": f"Leçon {lesson_num} : {title}",
+                    "english_title": f"Lesson {lesson_num} : {title}",
+                    "dialogue": dialogue,
+                    "pronunciation": pron,
+                    "notes": notes,
+                    "exercises": exercises
+                }
+
+                db.append(les_data)
+                with open(ASSIMIL_DB_PATH, "w", encoding="utf-8") as f:
+                    json.dump(db, f, indent=2, ensure_ascii=False)
+
+                return les_data
+    except Exception as e:
+        print(f"Dynamic PDF extraction error: {e}")
+
+    return None
+
+def send_msg(text, reply_markup=None):
+    clean_text = safe_html(text)
+    cmd = [
+        "curl", "-s", "-X", "POST", f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+        "-d", f"chat_id={CHAT_ID}",
+        "--data-urlencode", f"text={clean_text}",
+        "-d", "parse_mode=HTML"
+    ]
+    if reply_markup:
+        cmd.extend(["--data-urlencode", f"reply_markup={json.dumps(reply_markup)}"])
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        j = json.loads(res.stdout)
+        if not j.get("ok"):
+            print("Telegram send_msg error:", j)
+    except Exception:
+        pass
+
+def send_audio(file_or_id, caption, is_file_id=False):
+    clean_caption = safe_html(caption)
+    if is_file_id:
+        cmd = [
+            "curl", "-s", "-X", "POST", f"https://api.telegram.org/bot{BOT_TOKEN}/sendAudio",
+            "-d", f"chat_id={CHAT_ID}",
+            "-d", f"audio={file_or_id}",
+            "--data-urlencode", f"caption={clean_caption}",
+            "-d", "parse_mode=HTML"
+        ]
+    else:
+        cmd = [
+            "curl", "-s", "-X", "POST", f"https://api.telegram.org/bot{BOT_TOKEN}/sendAudio",
+            "-F", f"chat_id={CHAT_ID}",
+            "-F", f"audio=@{file_or_id}",
+            "-F", "parse_mode=HTML",
+            "-F", f"caption={clean_caption}"
+        ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        j = json.loads(res.stdout)
+        if j.get("ok"):
+            audio_obj = j.get("result", {}).get("audio") or j.get("result", {}).get("voice")
+            if audio_obj:
+                return audio_obj.get("file_id")
+        else:
+            print("Telegram send_audio error:", j)
+    except Exception as e:
+        print("send_audio error:", e)
+    return None
+
+def check_incoming_updates():
+    tracker = load_tracker()
+    cmd = ["curl", "-s", f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates"]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        data = json.loads(res.stdout)
+        if not data.get("ok"):
+            return tracker
+        
+        updates = data.get("result", [])
+        max_update_id = 0
+        for u in updates:
+            up_id = u.get("update_id", 0)
+            if up_id > max_update_id:
+                max_update_id = up_id
+
+            msg = u.get("message", {})
+            text = (msg.get("text") or "").lower()
+            callback = u.get("callback_query", {})
+
+            if callback and callback.get("data") == "reviewed_all":
+                tracker["review_status"]["chat_cards_reviewed"] = True
+                tracker["review_status"]["pending_confirmation"] = False
+
+            if text:
+                if any(w in text for w in ["yes", "reviewed", "done", "oui", "completed"]):
+                    tracker["review_status"]["chat_cards_reviewed"] = True
+                    tracker["review_status"]["pending_confirmation"] = False
+                
+                m_anki = re.search(r'(\d+)\s*(?:anki|cards|card)?', text)
+                if m_anki:
+                    cards_count = int(m_anki.group(1))
+                    tracker["review_status"]["anki_cards_completed"] = cards_count
+                    tracker["review_status"]["pending_confirmation"] = False
+
+        if max_update_id > 0:
+            subprocess.run(["curl", "-s", f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates?offset={max_update_id + 1}"])
+
+        save_tracker(tracker)
+    except Exception as e:
+        print("Error checking updates:", e)
+    return tracker
+
+def deliver_assimil_lesson():
+    tracker = load_tracker()
+    catalog = load_audio_catalog()
+    
+    current_idx = tracker.get("assimil_lesson_index", 0)
+    lesson_num = (current_idx % 113) + 1
+    lesson = get_assimil_lesson(lesson_num)
+    
+    if not lesson:
+        print(f"Error: Could not retrieve Assimil lesson {lesson_num}")
+        return
+
+    # PART 1: Dialogue + Pronunciation Guide
+    dialogue_lines = []
+    for fr, en in lesson["dialogue"]:
+        dialogue_lines.append(f"<b>{fr}</b>\n<i>{en}</i>\n")
+    dialogue_text = "\n".join(dialogue_lines)
+
+    pron_lines = "\n".join([f"• {p}" for p in lesson.get("pronunciation", [])])
+    intro_txt = f"<i>{lesson['intro_note']}</i>\n\n" if lesson.get("intro_note") else ""
+
+    msg_part1 = f"""📘 <b>ASSIMIL : NEW FRENCH WITH EASE</b>
+🇫🇷 <b>{lesson['french_title']}</b>
+🇬🇧 <b>{lesson['english_title']}</b>
+
+{intro_txt}____
+
+{dialogue_text}
+____
+🗣 <b>PRONONCIATION (Phonétique Assimil) :</b>
+{pron_lines}"""
+
+    send_msg(msg_part1)
+
+    # PART 2: Notes & Exercises
+    notes_list = [f"• {n}\n" for n in lesson.get("notes", [])]
+    notes_text = "\n".join(notes_list) if notes_list else "<i>(Voir révision générale hebdomadaire)</i>\n"
+
+    ex_list = [f"• {ex}" for ex in lesson.get("exercises", [])]
+    ex_text = "\n".join(ex_list) if ex_list else "<i>(Révisez le dialogue et répétez à haute voix !)</i>"
+
+    msg_part2 = f"""💡 <b>NOTES & GRAMMAIRE ({lesson['french_title']}) :</b>
+{notes_text}
+____
+✏️ <b>EXERCICES & PRATIQUE :</b>
+{ex_text}"""
+
+    send_msg(msg_part2)
+
+    # PART 3: Official Assimil Audio Delivery
+    les_str = str(lesson["num"])
+    caption = f"🎧 <b>Assimil • {lesson['french_title']} (Audio Officiel Studio Assimil)</b>"
+
+    if les_str in catalog:
+        entry = catalog[les_str]
+        file_id = entry.get("file_id") if isinstance(entry, dict) else entry
+        
+        # Check if file_id is available
+        if file_id:
+            print(f"Delivering Lesson {lesson['num']} audio via cached file_id...")
+            send_audio(file_id, caption, is_file_id=True)
+        else:
+            # Check local file in audio/ directory
+            fname = entry.get("file_name", "")
+            local_in_repo = os.path.join(AUDIO_DIR, fname) if fname else None
+            if local_in_repo and os.path.exists(local_in_repo):
+                print(f"Uploading Lesson {lesson['num']} audio from {local_in_repo}...")
+                new_fid = send_audio(local_in_repo, caption, is_file_id=False)
+                if new_fid:
+                    entry["file_id"] = new_fid
+                    catalog[les_str] = entry
+                    save_audio_catalog(catalog)
+
+    tracker["assimil_lesson_index"] = current_idx + 1
+    save_tracker(tracker)
+    print(f"✅ Delivered Assimil Lesson {lesson['num']}!")
+
+def deliver_phrasal_card():
+    tracker = load_tracker()
+    cards = load_phrasal_db()
+    if not cards:
+        return
+    idx = tracker.get("phrasal_card_index", 0) % len(cards)
+    card = cards[idx]
+
+    syn_lines = "\n".join([f"• {s[0]} (\"{s[1]}\")({s[2]})" for s in card["synonyms"]])
+
+    msg = f"""🇫🇷 <b>{card['french']}</b>
+🇬🇧 <b>{card['english']}</b>
+
+____
+
+<b>DEFINITION</b>
+
+The literal meaning is:
+
+{card['literal']}
+
+{card['context']}
+
+Let's see some examples!
+
+
+<b>HOW TO USE</b>
+
+{card['how_to_use']}
+
+
+<b>FUN FACT</b>
+
+{card['fun_fact']}
+
+
+<b>SYNONYMS</b>
+
+{syn_lines}"""
+
+    send_msg(msg)
+    tracker["phrasal_card_index"] = idx + 1
+    save_tracker(tracker)
+    print(f"✅ Delivered Phrasal Card: {card['french']}")
+
+def send_evening_checkin():
+    msg = """🌙 <b>Bonsoir Jainam ! Daily Review & Accountability Check</b>
+
+It's time to log your progress for today's French practice:
+
+1️⃣ <b>Chat Cards:</b> Have you reviewed today's cards sent in the chat?
+2️⃣ <b>Anki Progress:</b> How many <b>Anki cards</b> did you complete today?
+
+👉 <i>Click below to confirm your chat card review, and reply with your Anki number (e.g. '25 Anki cards')!</i>
+<i>(Tomorrow's 7:00 AM cards will remain locked until this check-in is logged!)</i>"""
+
+    markup = {
+        "inline_keyboard": [
+            [{"text": "✅ I reviewed all cards!", "callback_data": "reviewed_all"}],
+            [{"text": "⏳ Still finishing my review", "callback_data": "pending"}]
+        ]
+    }
+    send_msg(msg, reply_markup=markup)
+    tracker = load_tracker()
+    tracker["review_status"]["pending_confirmation"] = True
+    tracker["review_status"]["chat_cards_reviewed"] = False
+    save_tracker(tracker)
+    print("✅ Evening check-in sent.")
+
+def run_hourly_dispatch():
+    tracker = load_tracker()
+    tracker = check_incoming_updates()
+
+    # Get current hour in IST timezone
+    tz_ist = pytz.timezone("Asia/Kolkata") if "pytz" in sys.modules else None
+    if tz_ist:
+        current_hour = datetime.now(tz_ist).hour
+    else:
+        # Fallback using UTC offset +5.5 hours
+        from datetime import timezone, timedelta
+        current_hour = datetime.now(timezone(timedelta(hours=5, minutes=30))).hour
+
+    print(f"Dispatching for Hour: {current_hour}:00 IST...")
+
+    # Gatekeeping at 7:00 AM
+    if current_hour == 7:
+        if tracker["review_status"].get("pending_confirmation", False):
+            nudge = (
+                "⚠️ <b>Action Required Before Starting Today's Masterclass!</b>\n\n"
+                "Bonjour Jainam ! It's 7:00 AM, but <b>yesterday's review is still pending</b>.\n\n"
+                "We hold off releasing today's cards until yesterday's review is logged:\n"
+                "1️⃣ Have you reviewed yesterday's cards?\n"
+                "2️⃣ How many Anki cards did you complete?\n\n"
+                "👉 <i>Please reply to unlock today's lessons!</i>"
+            )
+            markup = {"inline_keyboard": [[{"text": "✅ I reviewed all cards!", "callback_data": "reviewed_all"}]]}
+            send_msg(nudge, reply_markup=markup)
+            print("Gatekeeping active: Yesterday's review pending.")
+            return
+
+    # 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM (16:00)
+    if current_hour in [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]:
+        deliver_assimil_lesson()
+    elif current_hour == 21:
+        send_evening_checkin()
+    else:
+        deliver_phrasal_card()
+
+def main():
+    if len(sys.argv) > 1:
+        action = sys.argv[1]
+        if action == "assimil":
+            deliver_assimil_lesson()
+        elif action == "phrasal":
+            deliver_phrasal_card()
+        elif action == "evening":
+            send_evening_checkin()
+        elif action == "check":
+            check_incoming_updates()
+        else:
+            run_hourly_dispatch()
+    else:
+        run_hourly_dispatch()
+
+if __name__ == "__main__":
+    main()

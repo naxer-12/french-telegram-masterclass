@@ -1,0 +1,567 @@
+[
+  {
+    "french": "C'est une blague ?",
+    "english": "Are you kidding me?",
+    "literal": "• C'est → It is\n• Une blague → A joke\n(Slang equivalent: Sans déconner : Sans → Without, Déconner → Messing around / Kidding)",
+    "context": "The meaning can vary regarding context. As a question, it means: \"Are you kidding me ? / Really ?\" As a statement, it means \"No kidding / Seriously / I'm serious / I kid you not\". It expresses surprise and scepticism.",
+    "how_to_use": "Someone tells you they found ,000 on the street, you react: \"Sans déconner ?!\" (No way / Are you kidding me?). The day after, you find money too and tell them; to prove it's true, you say: \"Sans déconner ! Je te le jure !\" (No kidding! I swear!).",
+    "fun_fact": "For the slang/cool version, say \"déc\" instead of \"déconner\" (\"Sans déc !\"). Another famous slang version is \"T'es sérieux ?\" (short for \"Tu es sérieux ?\").",
+    "synonyms": [
+      [
+        "Tu es sérieux.",
+        "Are you serious?",
+        "Familiar"
+      ],
+      [
+        "T'es sérieux.",
+        "Are you serious?",
+        "Slang"
+      ],
+      [
+        "Tu déconnes ?",
+        "Are you kidding?",
+        "Slang"
+      ],
+      [
+        "Sans déc.",
+        "No kidding",
+        "Slang"
+      ],
+      [
+        "C'est une blague.",
+        "That's a joke",
+        "Familiar"
+      ],
+      [
+        "Sans blague.",
+        "No joke",
+        "Familiar"
+      ],
+      [
+        "Sans rire.",
+        "Seriously",
+        "Familiar"
+      ],
+      [
+        "Tu me fais marcher.",
+        "You are pulling my leg",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Ça marche !",
+    "english": "Sounds good! / Works for me! / Deal!",
+    "literal": "• Ça → That\n• Marche → Walks / works (from verb marcher)",
+    "context": "Used in France constantly to confirm arrangements, accept suggestions, or say \"OK, deal!\". It shows smooth enthusiasm and instant agreement.",
+    "how_to_use": "A colleague asks: \"On déjeune ensemble à 13h ?\" (Lunch together at 1pm?). You reply: \"Ça marche ! À tout à l'heure !\" (Works for me! See you in a bit!).",
+    "fun_fact": "The verb \"marcher\" literally means \"to walk\", but idiomatically means \"to function/work\" (e.g. \"Mon téléphone ne marche pas\" = My phone isn't working).",
+    "synonyms": [
+      [
+        "D'accord.",
+        "Agreed / OK.",
+        "Standard"
+      ],
+      [
+        "Ça roule !",
+        "Sounds great!",
+        "Informal / Slang"
+      ],
+      [
+        "C'est bon pour moi.",
+        "Good for me.",
+        "Familiar"
+      ],
+      [
+        "Ça me va.",
+        "Suits me.",
+        "Standard"
+      ],
+      [
+        "Parfait !",
+        "Perfect!",
+        "Standard"
+      ]
+    ]
+  },
+  {
+    "french": "Laisse tomber",
+    "english": "Never mind / Drop it / Forget it",
+    "literal": "• Laisse → Let / leave (imperative of laisser)\n• Tomber → To fall",
+    "context": "Used when something is no longer worth explaining, when you abandon explaining a tricky situation, or when you reassure someone not to worry about an issue.",
+    "how_to_use": "You try to explain a complex joke three times and your friend still looks confused: \"Bon, laisse tomber !\" (Anyway, forget it!). Or when someone apologizes for a tiny slip: \"Laisse tomber, ce n'est rien !\" (Don't worry about it!).",
+    "fun_fact": "Famously turned into the verlan (backslang) phrase \"Laisse béton\" (tomber → béton), popularized by singer Renaud in his 1977 anthem!",
+    "synonyms": [
+      [
+        "Oublie ça.",
+        "Forget that.",
+        "Standard"
+      ],
+      [
+        "Ce n'est pas grave.",
+        "It's no big deal.",
+        "Standard"
+      ],
+      [
+        "Laisse béton.",
+        "Forget it.",
+        "Verlan / Slang"
+      ],
+      [
+        "Peu importe.",
+        "Whatever / Regardless.",
+        "Formal"
+      ],
+      [
+        "Passe à autre chose.",
+        "Move on.",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Tu gères !",
+    "english": "You rock! / You're killing it!",
+    "literal": "• Tu → You\n• Gères → Manage / handle (from verb gérer)",
+    "context": "The ultimate modern compliment given to someone who skillfully resolved a tough problem or delivered exceptional work under pressure.",
+    "how_to_use": "Your friend fixes a tricky computer glitch in 30 seconds: \"Merci mille fois, tu gères grave !\" (Thanks a ton, you totally rock!).",
+    "fun_fact": "\"Grave\" here functions as an intensifier adverb in modern colloquial French, meaning \"seriously / totally / big time\".",
+    "synonyms": [
+      [
+        "Bravo !",
+        "Well done!",
+        "Standard"
+      ],
+      [
+        "Tu assures !",
+        "You're awesome!",
+        "Familiar"
+      ],
+      [
+        "Chapeau !",
+        "Hats off!",
+        "Idiomatic"
+      ],
+      [
+        "T'es au top !",
+        "You're at the top!",
+        "Colloquial"
+      ],
+      [
+        "Trop fort !",
+        "Super impressive!",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "C'est n'importe quoi",
+    "english": "That makes no sense / That's complete nonsense",
+    "literal": "• C'est → It is\n• N'importe quoi → Whatever / anything / nonsense",
+    "context": "Expresses complete disbelief, frustration, or disagreement with illogical rules, absurd behavior, or messy situations.",
+    "how_to_use": "A train is delayed for the fourth time without explanation: \"Mais c'est n'importe quoi ce matin !\" (This morning is total nonsense!).",
+    "fun_fact": "French uses \"n'importe\" systematically: \"n'importe qui\" (anyone), \"n'importe où\" (anywhere), \"n'importe quand\" (anytime), and \"n'importe comment\" (any which way).",
+    "synonyms": [
+      [
+        "C'est absurde.",
+        "That is absurd.",
+        "Formal"
+      ],
+      [
+        "C'est bidon.",
+        "That's bogus / fake.",
+        "Slang"
+      ],
+      [
+        "N'imp !",
+        "Nonsense!",
+        "Youth slang abbreviation"
+      ],
+      [
+        "Ça n'a aucun sens.",
+        "That has no sense.",
+        "Standard"
+      ],
+      [
+        "C'est du délire.",
+        "That's crazy.",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Avoir le seum",
+    "english": "To be extremely annoyed / salty / pissed off",
+    "literal": "• Avoir → To have\n• Le seum → Poison / venom (from Arabic root somm)",
+    "context": "One of the most popular modern French slang idioms among youth and young adults to describe bitter disappointment or rage after an unfair defeat.",
+    "how_to_use": "You run to catch the bus and the doors close right in your face: \"J'ai trop le seum !\" (I'm so salty / pissed off!).",
+    "fun_fact": "Borrowed into French urban slang from the Arabic word \"somm\" (toxin/venom). If you \"have the seum\", you feel internally poisoned by anger!",
+    "synonyms": [
+      [
+        "Être dégoûté(e).",
+        "To be bummed out.",
+        "Familiar"
+      ],
+      [
+        "Être énervé(e).",
+        "To be annoyed.",
+        "Standard"
+      ],
+      [
+        "Avoir les boules.",
+        "To be gutted.",
+        "Slang"
+      ],
+      [
+        "Être furieux.",
+        "To be furious.",
+        "Standard"
+      ]
+    ]
+  },
+  {
+    "french": "Poser un lapin",
+    "english": "To stand someone up",
+    "literal": "• Poser → To put down / place\n• Un lapin → A rabbit",
+    "context": "Used whenever someone fails to show up for a scheduled date, appointment, or meeting without giving notice.",
+    "how_to_use": "You wait 45 minutes at the restaurant and your date never arrives: \"Il m'a posé un lapin !\" (He stood me up!).",
+    "fun_fact": "In the 19th century, \"poser un lapin\" meant leaving without paying a woman for her company. Over time, it shifted to leaving someone waiting alone!",
+    "synonyms": [
+      [
+        "Ne pas venir au rendez-vous.",
+        "Not coming to the appointment.",
+        "Standard"
+      ],
+      [
+        "Faire faux bond.",
+        "To let someone down.",
+        "Idiomatic"
+      ],
+      [
+        "Planter quelqu'un.",
+        "To ditch someone.",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Avoir le coup de foudre",
+    "english": "Love at first sight",
+    "literal": "• Avoir → To have\n• Le coup → The strike / hit\n• De foudre → Of lightning",
+    "context": "Describing an immediate, overpowering romantic attraction the very first second you see someone.",
+    "how_to_use": "Describing meeting your partner: \"Dès que je l'ai vue, ça a été le coup de foudre !\" (The second I saw her, it was love at first sight!).",
+    "fun_fact": "Lightning striking suddenly from the sky is the French metaphor for romance because it is electric, unexpected, and completely irresistible!",
+    "synonyms": [
+      [
+        "Tomber amoureux au premier regard.",
+        "Fall in love at first glance.",
+        "Standard"
+      ],
+      [
+        "Un flash.",
+        "A spark / flash.",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Coûter les yeux de la tête",
+    "english": "To cost an arm and a leg",
+    "literal": "• Coûter → To cost\n• Les yeux → The eyes\n• De la tête → Of the head",
+    "context": "Used to describe anything outrageously overpriced, exorbitant, or beyond a sensible budget.",
+    "how_to_use": "You look at the price tag of a luxury watch: \"Cette montre coûte les yeux de la tête !\" (This watch costs an arm and a leg!).",
+    "fun_fact": "While English speakers sacrifice an arm and a leg, French speakers sacrifice their own eyes! Another colorful variant is \"coûter la peau des fesses\".",
+    "synonyms": [
+      [
+        "Être hors de prix.",
+        "To be unaffordable.",
+        "Standard"
+      ],
+      [
+        "Coûter une fortune.",
+        "To cost a fortune.",
+        "Standard"
+      ],
+      [
+        "Coûter un bras.",
+        "To cost an arm.",
+        "Familiar modern calque"
+      ]
+    ]
+  },
+  {
+    "french": "Faire la grasse matinée",
+    "english": "To sleep in",
+    "literal": "• Faire → To do / make\n• La grasse → The fat / lazy\n• Matinée → Morning",
+    "context": "Remaining cozily in bed late on weekends or holidays long after waking up.",
+    "how_to_use": "On Sunday: \"Ce week-end, je fais la grasse matinée jusqu'à midi !\" (This weekend, I'm sleeping in until noon!).",
+    "fun_fact": "The term dates back to the 16th century when \"dormir la grasse matinée\" signified staying warm and accumulating soft rest (nourishing the body).",
+    "synonyms": [
+      [
+        "Dormir tard.",
+        "To sleep late.",
+        "Standard"
+      ],
+      [
+        "Roupiller.",
+        "To snooze.",
+        "Slang"
+      ],
+      [
+        "Traîner au lit.",
+        "To linger in bed.",
+        "Familiar"
+      ]
+    ]
+  },
+  {
+    "french": "Avoir un coup de barre",
+    "english": "To feel a sudden wave of fatigue / exhaustion",
+    "literal": "• Un coup → A hit / strike\n• De barre → Of an iron bar",
+    "context": "Used when you suddenly feel physically drained and desperate for a nap, especially in the mid-afternoon (post-lunch slump).",
+    "how_to_use": "Around 2:30 PM at your desk: \"Pfiou, j'ai un gros coup de barre, j'ai besoin d'un café !\" (Phew, I'm hit with sudden exhaustion, I need coffee!).",
+    "fun_fact": "It feels as if someone literally hit you over the head with an iron bar (une barre de fer), instantly knocking out your energy!",
+    "synonyms": [
+      [
+        "Être très fatigué.",
+        "To be very tired.",
+        "Standard"
+      ],
+      [
+        "Avoir un coup de pompe.",
+        "To feel drained.",
+        "Familiar"
+      ],
+      [
+        "Piquer du nez.",
+        "To nod off / doze.",
+        "Idiomatic"
+      ]
+    ]
+  },
+  {
+    "french": "Tomber dans les pommes",
+    "english": "To faint / pass out",
+    "literal": "• Tomber → To fall\n• Dans les pommes → Into the apples",
+    "context": "Used whenever someone loses consciousness temporarily due to heat, fatigue, shock, or fasting.",
+    "how_to_use": "In a crowded metro on a hot day: \"Il faisait tellement chaud qu'une dame est tombée dans les pommes !\" (It was so hot a lady fainted!).",
+    "fun_fact": "George Sand first used \"être dans les pommes cuites\" (to be utterly exhausted). Over time it shortened to \"tomber dans les pommes\"!",
+    "synonyms": [
+      [
+        "S'évanouir.",
+        "To faint.",
+        "Standard"
+      ],
+      [
+        "Perdre connaissance.",
+        "To lose consciousness.",
+        "Formal"
+      ],
+      [
+        "Tomber dans les vapes.",
+        "To pass out / drift away.",
+        "Colloquial"
+      ]
+    ]
+  },
+  {
+    "french": "Avoir le cafard",
+    "english": "To feel down / to have the blues",
+    "literal": "• Avoir → To have\n• Le cafard → The cockroach",
+    "context": "Expresses mild melancholy, feeling gloominess or low spirits on grey rainy days.",
+    "how_to_use": "Looking outside on a rainy Sunday evening: \"Ce temps gris me donne le cafard.\" (This grey weather gives me the blues.).",
+    "fun_fact": "Poet Charles Baudelaire introduced the word \"cafard\" into French literature in *Les Fleurs du Mal* (1857) to symbolize darkness and gloom.",
+    "synonyms": [
+      [
+        "Avoir le blues.",
+        "To have the blues.",
+        "Familiar"
+      ],
+      [
+        "Être triste.",
+        "To be sad.",
+        "Standard"
+      ],
+      [
+        "Broyer du noir.",
+        "To brood / dwell on dark thoughts.",
+        "Idiomatic"
+      ]
+    ]
+  },
+  {
+    "french": "Être dans la lune",
+    "english": "To be daydreaming / spaced out",
+    "literal": "• Être → To be\n• Dans la lune → In the moon",
+    "context": "Used when someone is physically present but mentally absent, drifting away in their own imagination.",
+    "how_to_use": "Your teacher or colleague calls your name twice: \"Pardon, j'étais dans la lune ! Tu disais ?\" (Sorry, I was daydreaming! What were you saying?).",
+    "fun_fact": "The French say you are \"in the moon\", while English speakers say you have your \"head in the clouds\"!",
+    "synonyms": [
+      [
+        "Être distrait(e).",
+        "To be absent-minded.",
+        "Standard"
+      ],
+      [
+        "Rêvasser.",
+        "To daydream.",
+        "Standard"
+      ],
+      [
+        "Avoir la tête ailleurs.",
+        "To have one's head elsewhere.",
+        "Idiomatic"
+      ]
+    ]
+  },
+  {
+    "french": "Ça te dit ?",
+    "english": "Do you feel like it? / Are you up for it?",
+    "literal": "• Ça → That\n• Te dit → Tells / speaks to you",
+    "context": "The most common informal invitation formula in spoken French to propose an outing, coffee, meal, or activity.",
+    "how_to_use": "Asking a friend out: \"Ça te dit d'aller boire un verre ce soir ?\" (Fancy grabbing a drink tonight? - Carrément !).",
+    "fun_fact": "You can reply with \"Ça me dit bien !\" (I'd love to!) or \"Bof, ça ne me dit rien\" (Nah, doesn't appeal to me).",
+    "synonyms": [
+      [
+        "Tu as envie ?",
+        "Do you want to?",
+        "Standard"
+      ],
+      [
+        "Ça te tente ?",
+        "Tempted?",
+        "Familiar"
+      ],
+      [
+        "Tu es partant(e) ?",
+        "Are you in?",
+        "Colloquial"
+      ]
+    ]
+  },
+  {
+    "french": "Jeter un œil",
+    "english": "To take a quick look / glance",
+    "literal": "• Jeter → To throw\n• Un œil → An eye",
+    "context": "Glancing at a document, checking on something briefly, or browsing a shop window.",
+    "how_to_use": "At work: \"Tu peux jeter un œil à mon rapport quand tu as deux minutes ?\" (Can you glance at my report when you have two minutes?).",
+    "fun_fact": "Don't throw both eyes! If you \"jetez les deux yeux\", you might look too intensely. The singular \"un œil\" denotes a quick, light scan.",
+    "synonyms": [
+      [
+        "Regarder rapidement.",
+        "To look quickly.",
+        "Standard"
+      ],
+      [
+        "Jeter un coup d'œil.",
+        "To glance over.",
+        "Standard"
+      ],
+      [
+        "Checker.",
+        "To check.",
+        "Modern anglicism / slang"
+      ]
+    ]
+  },
+  {
+    "french": "Donner sa langue au chat",
+    "english": "To give up guessing",
+    "literal": "• Donner → To give\n• Sa langue → One's tongue\n• Au chat → To the cat",
+    "context": "Used in riddles, quizzes, or guessing games when you surrender and want the other person to tell you the answer.",
+    "how_to_use": "A friend asks a tricky trivia question and you give up after 3 tries: \"Je ne trouve pas. Je donne ma langue au chat !\" (I can't find it. I give up!).",
+    "fun_fact": "Originating from Madame de Sévigné's era (\"jeter sa langue au chien\" = throw tongue to dog as scraps). In the 19th century, the mysterious, keeping-secrets cat replaced the dog!",
+    "synonyms": [
+      [
+        "Abandonner.",
+        "To give up.",
+        "Standard"
+      ],
+      [
+        "Je capitule.",
+        "I surrender.",
+        "Familiar"
+      ],
+      [
+        "Dis-moi la réponse !",
+        "Tell me the answer!",
+        "Standard"
+      ]
+    ]
+  },
+  {
+    "french": "Prendre la tête",
+    "english": "To overcomplicate / to bother / get on nerves",
+    "literal": "• Prendre → To take\n• La tête → The head",
+    "context": "Very frequently used reflexively (\"se prendre la tête\" = to overthink) or transitively (\"tu me prends la tête\" = you're giving me a headache / nagging me).",
+    "how_to_use": "Advice to a stressed friend: \"Ne te prends pas la tête pour des détails !\" (Don't stress/overthink the small details!).",
+    "fun_fact": "A person who makes everything needlessly complicated is called \"un prise de tête\" in conversational French!",
+    "synonyms": [
+      [
+        "Se compliquer la vie.",
+        "To complicate one's life.",
+        "Standard"
+      ],
+      [
+        "Énerver.",
+        "To irritate.",
+        "Standard"
+      ],
+      [
+        "Agacer.",
+        "To annoy.",
+        "Standard"
+      ]
+    ]
+  },
+  {
+    "french": "Coup de main",
+    "english": "A helping hand",
+    "literal": "• Un coup → A strike / stroke\n• De main → Of hand",
+    "context": "Offering or asking for brief assistance with a physical chore, task, or problem.",
+    "how_to_use": "Moving into a new flat: \"Tu peux me donner un coup de main pour porter le canapé ?\" (Can you give me a hand carrying the sofa?).",
+    "fun_fact": "\"Un coup de main\" is helping someone, but \"avoir la main\" means having the knack or skill for doing something well!",
+    "synonyms": [
+      [
+        "De l'aide.",
+        "Some help.",
+        "Standard"
+      ],
+      [
+        "Aider quelqu'un.",
+        "To help someone.",
+        "Standard"
+      ],
+      [
+        "Prêter main-forte.",
+        "To lend assistance.",
+        "Formal"
+      ]
+    ]
+  },
+  {
+    "french": "C'est du gâteau",
+    "english": "It's a piece of cake / super easy",
+    "literal": "• C'est → It is\n• Du gâteau → Cake",
+    "context": "Used to describe a task, test, or challenge that requires almost no effort because it is so easy.",
+    "how_to_use": "After an exam you prepared well for: \"Alors, cet examen ? - Facile, c'était du gâteau !\" (So, how was the exam? - Easy, it was a piece of cake!).",
+    "fun_fact": "Both French and English equate sweet baked desserts with effortless ease (piece of cake = du gâteau)!",
+    "synonyms": [
+      [
+        "C'est très facile.",
+        "It's very easy.",
+        "Standard"
+      ],
+      [
+        "C'est simple comme bonjour.",
+        "Simple as good morning.",
+        "Idiomatic"
+      ],
+      [
+        "Les doigts dans le nez.",
+        "Fingers in the nose (with eyes shut).",
+        "Slang"
+      ]
+    ]
+  }
+]

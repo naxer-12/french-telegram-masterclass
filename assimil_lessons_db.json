@@ -1,0 +1,480 @@
+[
+  {
+    "num": 1,
+    "french_title": "PREMIÈRE LEÇON : À Paris",
+    "english_title": "FIRST LESSON : In (At) Paris",
+    "intro_note": "(The liaison is the sound produced by carrying over the last consonant of one word to the first vowel of the next, rather like \"an apple\". For example, we pronounce \"nous allons\" as \"noozallon\". Liaisons are not indicated in standard written French, so we point it out in our text with the symbol ^)",
+    "dialogue": [
+      [
+        "1 - Pardon, madame (1). Où est le métro (2) Saint-Michel ?",
+        "Excuse me (pardon) madam. Where is the metro [station] St. Michel?"
+      ],
+      [
+        "2 - Le métro Saint-Michel ? Attendez une minute...",
+        "The metro [station] St. Michel? Wait a minute..."
+      ],
+      [
+        "3 - Nous sommes au boulevard Saint-Michel. La fontaine est là-bas.",
+        "We are at [the] boulevard St. Michel. The fountain is over there."
+      ],
+      [
+        "4 - Oui, d'accord. Mais où est le métro, s'il vous plaît (3) ?",
+        "Yes, O.K. But where is the metro [station] please?"
+      ],
+      [
+        "5 - Mais bien sûr ! Voilà la Seine, et voici le pont (4).",
+        "But of course! There [is] the Seine and here [is] the bridge."
+      ],
+      [
+        "6 - C'est joli ; mais s'il vous plaît...",
+        "It's pretty; but please..."
+      ],
+      [
+        "7 - Ce n'est pas à gauche, alors c'est à droite (5).",
+        "It's not (at) [on the] left, so it's (at) [on the] right."
+      ],
+      [
+        "8 - Voilà. Le métro est à droite !",
+        "There we are. The metro [station] is (at) [on the] right!"
+      ],
+      [
+        "9 - Mais vous êtes sûre ?",
+        "But are you sure?"
+      ],
+      [
+        "10 - Non. Je suis touriste aussi !",
+        "No. I'm [a] tourist, too!"
+      ]
+    ],
+    "pronunciation": [
+      "A parce",
+      "1. pardohn madam. Oo ay le metro sah mecshel ?",
+      "2. ... attenday oon minyoot.",
+      "3. Noo somm oh boolevar sah meeshel... la fonten ay la-ba.",
+      "4. Wee, daccor. May oo ay le metro seel voo play ?",
+      "5. May biehn syoor. Vwala la senn ay vwassi le pohn",
+      "6. Say zholi...",
+      "7. Se nay paza gohsh alor scta drwat.",
+      "8. ... le metro eta drwat.",
+      "9. May voozet syoor ?",
+      "10. Noh. Zhe swee tooreest oshee"
+    ],
+    "notes": [
+      "(1) French is quite a formal language in many ways, and the use of \"monsieur\" and \"madame\" when addressing strangers of almost any age is the general rule.",
+      "* Notice that in this lesson there are several words which are similar in spelling and meaning to English words. Pay close attention to their pronunciation!",
+      "(2) \"le métro\" (short for métropolitain) is the Parisian underground railway system. The word is also used to mean \"the metro station\" (e.g. \"Le métro République\" - The République station).",
+      "(3) \"s'il vous plaît\" (literally \"if it pleases you\") is the usual way of saying \"please\". Don't ask why, just memorise it! (On formal invitations in both English and French, we use the abbreviation \"RSVP\" which stands for \"Répondez s'il vous plaît\" - Please reply).",
+      "(4) \"voici\" is equivalent to \"here is/are\" and \"voilà\" to \"there is/are\". In line 8 we see an idiomatic use of \"Voilà\" - \"There we are... I've found it!\".",
+      "(5) Prepositions are less numerous in French than in English, and they often serve several functions. \"À\" in the title translates as \"in\". In sentence 7, it translates as \"on\". Just memorise each individual use. It will soon become a reflex.\nNote: c'est = it is, ce n'est pas = it is not."
+    ],
+    "exercises": [
+      "1. Je suis à Paris ; nous sommes à Paris. (I am in Paris; we are in Paris.)",
+      "2. Vous êtes sûr ? (Are you sure?)",
+      "3. Attendez une minute, s'il vous plaît. (Wait a minute please.)",
+      "4. Voilà la fontaine et voici le métro. (There is the fountain and here is the metro.)",
+      "5. Mais bien sûr ! (But of course!)"
+    ]
+  },
+  {
+    "num": 2,
+    "french_title": "DEUXIÈME LEÇON : Au magasin",
+    "english_title": "SECOND LESSON : In (At) the shop",
+    "intro_note": "",
+    "dialogue": [
+      [
+        "1 - S'il vous plaît, madame, est-ce qu'il (1) est cher, ce chapeau ?",
+        "(If you) please madam, is it dear [expensive], this hat?"
+      ],
+      [
+        "2 - Non, il n'est pas cher. Le prix est très raisonnable.",
+        "No, it's not dear. It is very reasonably priced (the price is very reasonable)."
+      ],
+      [
+        "3 - Bon. Et... Où sont les gants ?",
+        "Good. And... where are the gloves?"
+      ],
+      [
+        "4 - Les gants sont là-bas. Vous voyez (2) ?",
+        "The gloves are over there; [Do] you see?"
+      ],
+      [
+        "5 - Ah, merci... Mais, est-ce qu'ils (3) sont en laine ?",
+        "Ah thank you... But, are they in [made of] wool?"
+      ],
+      [
+        "6 - Non, ils ne sont pas en laine, ils sont en acrylique.",
+        "No they are not in wool, they are in [made of] acrylic."
+      ],
+      [
+        "7 - Bon. Euh... est-ce qu'il est cinq heures ?",
+        "Good. Um... is it 5 o'clock (hours)?"
+      ],
+      [
+        "8 - Comment ? Ah, je comprends, vous attendez votre mari !",
+        "What? (How?) Ah, I see, you're waiting [for] your husband!"
+      ],
+      [
+        "9 - Oui, c'est ça (4)... et... il pleut dehors, alors...",
+        "Yes, that's right (it is that)... and... it (rains) [is raining] outside, so..."
+      ],
+      [
+        "10 - Non, madame... Il n'est (5) pas cinq heures !",
+        "No, madam, it's not 5 o'clock (hours)!"
+      ]
+    ],
+    "pronunciation": [
+      "1. ... eskeel ay shair, se shapoh ?",
+      "2. ... pri ay tray rayzonahbl",
+      "3. bohn... oo sohn lay gohn",
+      "4. ... voo vwayay",
+      "5. ... merssee... may eskeel sontohn len ?",
+      "6. ... ohn akrileek...",
+      "7. Bohn... eu... sank eur",
+      "8. Kommohn... Zhe komprohn vooz attohnday vot maree !",
+      "9. ... eel pleu deor, alor...",
+      "(Remember that French isn't stressed as heavily as English. Put a slight emphasis on the ends of the words, but not too much. Pronounce each vowel fully.)"
+    ],
+    "notes": [
+      "(1) This is one way of asking questions, and perhaps the simplest and most common: \"Est-ce que\" (eskë) (literally: \"Is it that?\") is placed before the phrase you wish to make interrogative... and voilà, you have your question! The final \"e\" is \"elided\" (removed) before a vowel, giving us \"Est-ce qu'il est cinq heures ?\" or \"Est-ce qu'elle est jeune ?\" (Is she young?).",
+      "(2) Another simple way of asking questions, which is the same as in English: The affirmative statement \"Vous voyez\" (you see) is pronounced with a rising intonation, just like \"You see?\". Both this and \"est-ce que\" are conversational, rather informal ways of asking questions in everyday speech.",
+      "(3) Notice that we cannot hear the plural \"s\". The sound of \"ils\" before a consonant is exactly the same as \"il\".",
+      "(4) \"C'est ça\" : A very useful idiom, literally \"it is that\". It expresses agreement, and can be translated as \"That's it\", \"Yes, you're right\", or \"That's right\".",
+      "(5) \"Ils ne sont pas\" = They are not; \"Il n'est pas\" = It is not. Once again, we elide the \"e\" of \"ne\" before a word beginning with a vowel (n'est) to make pronunciation smoother."
+    ],
+    "exercises": [
+      "1. Est-ce que vous êtes sûr ? (Are you sure?)",
+      "2. Est-ce qu'il est cher, ce chapeau ? (Is this hat expensive?)",
+      "3. Est-ce que vous voyez la fontaine ? (Can you see the fountain?)",
+      "4. Il n'est pas cinq heures. (It's not five o'clock.)",
+      "5. Est-ce que le prix est raisonnable ? (Is it reasonably priced?)"
+    ]
+  },
+  {
+    "num": 3,
+    "french_title": "TROISIÈME LEÇON : Au café",
+    "english_title": "THIRD LESSON : In (At) the café",
+    "intro_note": "",
+    "dialogue": [
+      [
+        "1 - Messieurs (1), vous désirez (2) ?",
+        "Sirs (Gentlemen) what do you want? (desire?)"
+      ],
+      [
+        "2 - Deux cafés, s'il vous plaît, et deux croissants chauds (3).",
+        "Two coffees, please, and two hot croissants."
+      ],
+      [
+        "3 - Ah... vous êtes Anglais ?\n- Oui, je suis de London, pardon, Londres (4).",
+        "Ah, you are English?\n- Yes, I'm from London, excuse me (pardon), Londres."
+      ],
+      [
+        "4 - Mais vous parlez bien le français.\n- Merci, vous êtes gentil.",
+        "But you speak French well.\n- Thank you, you are kind."
+      ],
+      [
+        "5 - Nous, les Français (5), nous sommes tous gentils !",
+        "We (the) French [people] we are all kind!"
+      ],
+      [
+        "(Le garçon, à une autre table.)\n6 - Pardon messieurs, voici les cafés et les tartines beurrées (6).",
+        "(The waiter at another table)\nExcuse me gentlemen (pardon, sirs) here are the coffees and the buttered slices [of bread]."
+      ],
+      [
+        "7 - Et alors ? Où sont les croissants ?",
+        "So what? (and so?) Where are the croissants?"
+      ],
+      [
+        "8 - Excusez-moi, messieurs...\n- Et dépêchez-vous (7) !",
+        "Excuse me, gentlemen...\n- And hurry up (you)!"
+      ],
+      [
+        "(À notre table.)\n9 - Alors, vous êtes sûr qu'ils sont toujours gentils, les Français ?",
+        "(At our table)\nSo, are you sure they are always kind, the French?"
+      ]
+    ],
+    "pronunciation": [
+      "1. Messyeu. Voo deziray",
+      "2. Deu kaffay... krwassohn show",
+      "3. ... voozet onglay... zhe swee... pardohn londr",
+      "4. May voo parlay... voozet zhentee.",
+      "5. ... noo somm tooss...",
+      "(Le garçon, à une autre table.)",
+      "6. ... lay tarteen beuray.",
+      "8. ... daypeshay-voo...",
+      "(À notre table.)",
+      "9. ... toozhoor..."
+    ],
+    "notes": [
+      "(1) \"messieurs\" is the plural of \"monsieur\"; \"mesdames\" is the plural of \"madame\". In both cases, the plural \"s\" is silent.",
+      "(2) \"désirer\" is a formal, polite way of saying \"to want\" and is commonly used by salespeople, waiters, and shopkeepers.",
+      "(3) Plural of adjectives: Adjectives usually come after the noun in French and \"agree\" in number. If the noun is plural, the adjective takes a (silent) \"s\". E.g. \"un croissant chaud\" -> \"deux croissants chauds\".\n\nCulture note on \"croissant\": These pastries, traditionally eaten for breakfast, are a symbol of victory! \"croissant\" literally means \"crescent\" (moon). In 1689, during the Ottoman siege of Vienna, the city resisted and beat off the invaders. To celebrate, a baker made a pastry shaped like the Turkish crescent moon!",
+      "(4) Gallicised cities: A handful of British and foreign cities are Frenchified: London becomes \"Londres\", Dover becomes \"Douvres\", Edinburgh becomes \"Édimbourg\", and New Orleans becomes \"La Nouvelle-Orléans\".",
+      "(5) Capital letters: We do NOT capitalize adjectives of nationality or language nouns (\"Vous parlez bien le français\"; \"un café anglais\"). However, when the noun refers to a person of that nationality, we capitalize it (\"Nous, les Français...\").",
+      "(6) Gender of nouns & Adjective agreement: Nouns in French are either masculine (\"un\", \"le\") or feminine (\"une\", \"la\"). If a noun begins with a vowel, \"le\" or \"la\" becomes \"l'\" (\"un arbre\" -> \"l'arbre\"; \"une école\" -> \"l'école\"). Adjectives must agree with gender too: \"le beurre\" (butter) -> \"beurré\" (masculine), \"la tartine beurrée\" (feminine), \"les tartines beurrées\" (feminine plural).",
+      "(7) Imperative form (giving orders): For verbs ending in -er (parler, excuser, dépêcher), the \"vous\" form ends in -ez. In French, when giving an order with reflexive verbs, we add the pronoun: \"Dépêchez-vous !\" (Hurry up!), \"Excusez-moi !\" (Excuse me!)."
+    ],
+    "exercises": [
+      "1. Vous parlez bien le français. (You speak French well.)",
+      "2. Deux cafés, s'il vous plaît. (Two coffees, please.)",
+      "3. Voici les cafés et les croissants. (Here are the coffees and the croissants.)",
+      "4. Ah, vous êtes Anglais ? - Oui, c'est ça. (Ah, you are English? - Yes, that's right.)",
+      "5. Est-ce que vous êtes toujours gentil ? (Are you always nice?)"
+    ]
+  },
+  {
+    "num": 4,
+    "french_title": "QUATRIÈME LEÇON : Au café (II)",
+    "english_title": "FOURTH LESSON : In (At) the café (II)",
+    "intro_note": "",
+    "dialogue": [
+      [
+        "1 - Commandons : (1)",
+        "Let's order:"
+      ],
+      [
+        "2 - Deux tartines beurrées, s'il vous plaît, et deux cafés noirs !",
+        "Two buttered slices [of bread], please, and two black coffees!"
+      ],
+      [
+        "3 - Trois bières (2) allemandes et un verre de vin blanc.",
+        "Three German beers and a glass of white wine."
+      ],
+      [
+        "(Au tabac (3))\n4 - Trois paquets de cigarettes brunes, s'il vous plaît (4), et un cigare hollandais !",
+        "(In the tobacco shop)\nThree packets of brown [tobacco] cigarettes please, and a Dutch cigar!"
+      ],
+      [
+        "5 - C'est tout ?",
+        "Is that all?"
+      ],
+      [
+        "6 - Non ; est-ce que vous avez un briquet rouge ?",
+        "No. Do you have a red lighter?"
+      ],
+      [
+        "7 - Non monsieur. Je suis désolé (5).",
+        "No, sir. Very sorry."
+      ],
+      [
+        "(Dans la rue)\n8 - Pardon monsieur. Est-ce que vous avez du feu (6), s'il vous plaît ?",
+        "(In the street)\nExcuse me sir. Do you have a light (some fire) please?"
+      ],
+      [
+        "9 - Non, je ne fume pas.",
+        "No; I don't smoke."
+      ],
+      [
+        "10 - Alors, moi non plus (7) !",
+        "Well, neither do I! (me neither)"
+      ]
+    ],
+    "pronunciation": [
+      "1. ... kommohndohn...",
+      "3. trwa beeair almohnd ay eun vair de van blohn",
+      "(Au tabac)",
+      "4. Trwa pakay... broon... seegah ollohnday",
+      "5. Say too ?",
+      "6. ... eun breekay roozh",
+      "(Dans la rue)",
+      "8. ... eske voozavay dyoo feu...",
+      "10. ... mwa nohn plyoo"
+    ],
+    "notes": [
+      "(1) Imperative \"Let's...\": Formed by using the 1st person plural (\"nous\") form of the verb without the pronoun: \"nous commandons\" (we order) -> \"commandons !\" (let's order!).",
+      "(2) Adjective agreement: \"la bière\" (beer) is a feminine noun, so the adjective must take an \"e\" to agree: \"un livre allemand\" (a German book) vs \"une bière allemande\" (a German beer).",
+      "(3) \"un tabac\" : A café that also has a tobacco counter. Tobacco in France is a state monopoly sold only in licensed places, which also sell stamps, metro tickets, and lottery tickets. You recognize a tabac by its red diamond-shaped sign called \"une carotte\" (carottes were spindle-shaped bundles of dried tobacco leaves).",
+      "(4) Feminine agreement: \"une cigarette\" is feminine, \"brun\" refers to dark tobacco (popular in France, vs \"blond\" Virginia tobacco). For \"les cigarettes brunes\", we add \"-es\". Note that final \"s\" is silent.",
+      "(5) \"Je suis désolé\" : A common and polite way of saying \"I'm sorry\". The feminine form is \"désolée\". In casual speech, it is shortened to \"Désolé(e)\".",
+      "(6) \"Est-ce que vous avez du feu ?\" : Idiomatic expression for asking for a light (literally: \"Do you have some fire?\").",
+      "(7) \"Alors\" : A versatile word! Literal translation is \"then\", but frequently used like \"Well\", \"Right!\", \"In that case...\", or \"So\". \"Moi non plus\" = \"Me neither\"."
+    ],
+    "exercises": [
+      "1. Un paquet de cigarettes brunes, s'il vous plaît. (A packet of brown cigarettes, please.)",
+      "2. Est-ce que vous avez du feu ? (Do you have a light?)",
+      "3. Désolé, je ne fume pas. (Sorry, I don't smoke.)",
+      "4. Deux tartines beurrées et deux cafés noirs. (Two buttered slices of bread and two black coffees.)",
+      "5. Est-ce que vous avez un briquet rouge ? (Do you have a red lighter?)"
+    ]
+  },
+  {
+    "num": 5,
+    "french_title": "CINQUIÈME LEÇON : Une conversation téléphonique",
+    "english_title": "FIFTH LESSON : A telephone conversation",
+    "intro_note": "",
+    "dialogue": [
+      [
+        "1 - Bonjour. Est-ce que Monsieur Legrand est là, s'il vous plaît ?",
+        "Good morning. Is Monsieur Legrand there please?"
+      ],
+      [
+        "2 - Non, il est absent pour le moment.",
+        "No, he is out (absent) for the moment."
+      ],
+      [
+        "3 - Ah bon (1). Est-ce qu'il est là cet après-midi (2) ?",
+        "Oh really (good)? Is he in (there) this afternoon?"
+      ],
+      [
+        "4 - Oui. Il arrive à trois heures.",
+        "Yes. He arrives at 3 o'clock (hours)."
+      ],
+      [
+        "5 - Merci beaucoup, mademoiselle.\n- De rien, monsieur (3).",
+        "Thank you [very] much, miss.\n- You're welcome (for nothing) sir."
+      ],
+      [
+        "(... des idées toutes faites...)\n6 - Les Français aiment les histoires romantiques,",
+        "(... set ideas...)\n6 - The French like (the) romantic stories,"
+      ],
+      [
+        "7 - mais les Anglais préfèrent les histoires drôles.",
+        "7 - but the English prefer funny ones (the funny stories)."
+      ],
+      [
+        "(... et des dictons...)\n8 - Les bons comptes font les bons amis (4).",
+        "(... and some sayings...)\n8 - (The) good accounts make for long friendships."
+      ],
+      [
+        "9 - Une hirondelle ne fait pas le printemps (5).",
+        "9 - One swallow does not make a summer (the spring)."
+      ]
+    ],
+    "pronunciation": [
+      "oon konversasseohn...",
+      "1. ... messye legrand...",
+      "2. ... eelet absohn poor le mohmohn",
+      "3. Ah bohn... eskeel ay la set appray-meedee ?",
+      "4. ... eel areev a trwazeur",
+      "5. ... mahdmwazel... de ryehn, messyeu",
+      "6. Lay frohnsay em layz eestrwah romantik",
+      "7. May layz onglay prayfair layz eestrwah drohl",
+      "8. ... bohn cohnt fohn lay bohnzamee",
+      "9. Oon eerondel ne fay pa le prahntohn"
+    ],
+    "notes": [
+      "(1) \"Ah bon\" : Extremely common conversational response meaning \"Oh really?\", \"Is that so?\", or \"I see\".",
+      "(2) Present tense for future time: As in English, French can use the present tense to express an action in the near future: \"Il arrive à trois heures\" (He arrives / is arriving at 3:00). Note \"cet après-midi\": masculine demonstrative adjective \"ce\" becomes \"cet\" before a vowel or mute h.",
+      "(3) \"De rien\" : Standard friendly way to say \"You're welcome\" or \"Don't mention it\" (literally: \"of nothing\").",
+      "(4) Proverb \"Les bons comptes font les bons amis\" : Literally \"good accounts make good friends\" (equivalent to \"Short reckonings make long friends\"). Notice French always uses articles with general nouns: \"les comptes\", \"les amis\".",
+      "(5) Irregular verb \"faire\" (to do / to make) : One of the most important verbs in French! Present tense: je fais, tu fais, il/elle fait, nous faisons, vous faites, ils/elles font. Proverb: \"Une hirondelle ne fait pas le printemps\" (One swallow does not make a spring/summer)."
+    ],
+    "exercises": [
+      "1. Les Anglais aiment les histoires drôles. (The English like funny stories.)",
+      "2. Est-ce que vous arrivez cet après-midi ? (Are you arriving this afternoon?)",
+      "3. Je fais une conversation téléphonique. (I am having a telephone conversation.)",
+      "4. Monsieur Legrand est absent aujourd'hui. (Monsieur Legrand is absent today.)",
+      "5. Merci beaucoup, mademoiselle. - De rien ! (Thank you very much, miss. - You're welcome!)"
+    ]
+  },
+  {
+    "num": 6,
+    "french_title": "SIXIÈME LEÇON : Les achats",
+    "english_title": "SIXTH LESSON : The purchases",
+    "intro_note": "",
+    "dialogue": [
+      [
+        "1 - Bonjour, Monsieur Lefèvre. Comment ça va (1) ?",
+        "Good morning, Monsieur Lefèvre. How's things? (How it goes?)"
+      ],
+      [
+        "2 - Bien, merci, et vous ?\n- Ça va, merci.",
+        "Well, thanks, and you?\n- Fine (it goes), thanks."
+      ],
+      [
+        "3 - Est-ce que vous avez (2) du beurre ?\n- Oui, bien sûr.",
+        "Do you have any butter?\n- Yes, of course."
+      ],
+      [
+        "4 - Alors, une plaquette de beurre. Est-ce que vous avez du fromage italien ?",
+        "Well (so), a pat of butter. Do you have any Italian cheese?"
+      ],
+      [
+        "5 - Du parmesan ? Non, je n'ai pas de (3) fromage italien.\n- Dommage (4) !",
+        "Any parmesan? No, I don't have any Italian cheese.\n- Pity!"
+      ],
+      [
+        "6 - Eh bien, donnez-moi du fromage ordinaire.",
+        "And well, give me some ordinary cheese."
+      ],
+      [
+        "7 - Mais, Monsieur Lefèvre, nous n'avons pas de fromage ordinaire en France !",
+        "But, Monsieur Lefèvre, we don't have any ordinary cheese in France!"
+      ],
+      [
+        "8 - Nous avons un fromage pour chaque jour de l'année (5) !",
+        "We have a cheese for each day of the year!"
+      ],
+      [
+        "9 - Alors, donnez-moi le fromage d'aujourd'hui !",
+        "So, give me today's cheese (the cheese of today)!"
+      ]
+    ],
+    "pronunciation": [
+      "Layzasha",
+      "1. bohnzhoor... kohmohn sa va ?",
+      "2. byehn, mairsee, ay voo ? Sa va, mairsee.",
+      "3. eske voozavay dyoo beur ? Wee, byehn syoor.",
+      "4. alor, oon plahket de beur... dyoo frohmahzh eetalyen ?",
+      "5. dyoo parmezohn ? Nohn, zhe nay pa de frohmahzh eetalyen. Dohmahzh !",
+      "6. ay byehn, dohnnay-mwa dyoo frohmahzh ordehnair.",
+      "7. May, noo navohn pa de frohmahzh ordehnair ohn frohns !",
+      "8. noozavohn... shak zhoor de lannay !",
+      "9. ... dohzhoordwee !"
+    ],
+    "notes": [
+      "(1) \"Comment ça va ?\" : The universal French greeting! Literally \"How does that go?\". The answer is simply \"Ça va\" (Fine / It goes) or \"Ça va bien\" (Going well).",
+      "(2) Partitive articles (\"du\", \"de la\", \"des\") : Used for unspecified amounts (\"some\" or \"any\"). Masculine: \"du beurre\" (some butter). Feminine: \"de la bière\" (some beer). Plural: \"des croissants\" (some croissants).",
+      "(3) Negation with partitives : In the negative, \"du\", \"de la\", and \"des\" change to simply \"de\" (or \"d'\" before a vowel)! E.g.: \"J'ai du fromage\" -> \"Je n'ai pas de fromage\".",
+      "(4) \"Dommage !\" : \"What a pity!\" or \"Too bad!\". You can also say \"C'est dommage !\".",
+      "(5) French cheese culture : General de Gaulle famously asked: \"Comment voulez-vous gouverner un pays qui a 246 variétés de fromage ?\" (How can you govern a country that has 246 varieties of cheese?). Today there are well over 1,000 distinct French cheeses!"
+    ],
+    "exercises": [
+      "1. Je n'ai pas de café aujourd'hui. (I don't have any coffee today.)",
+      "2. Bonjour monsieur, comment ça va ? (Good morning sir, how are you?)",
+      "3. Bien, merci, et vous ? (Well, thanks, and you?)",
+      "4. Donnez-moi du fromage et de la bière. (Give me some cheese and some beer.)",
+      "5. Est-ce que vous avez des cigarettes anglaises ? (Do you have English cigarettes?)"
+    ]
+  },
+  {
+    "num": 7,
+    "french_title": "SEPTIÈME LEÇON : Révision et notes",
+    "english_title": "SEVENTH LESSON : Revision and notes",
+    "intro_note": "(At the end of each set of six lessons, you will find a revision lesson that reviews the most important points covered in the previous week.)",
+    "dialogue": [
+      [
+        "1. Le genre des noms (Gender of nouns)",
+        "Nouns in French are either masculine or feminine. Always learn the gender with the word:\n• Masculin : le métro, le pont, le chapeau, le croissant, le briquet, le fromage, le beurre, le paquet, le café.\n• Féminin : la station, la fontaine, la laine, la tartine, la bière, la cigarette, la rue, la minute, l'année."
+      ],
+      [
+        "2. L'article partitif (Partitive article)",
+        "To say \"some\" or \"any\":\n• Masculin : du (du beurre, du vin)\n• Féminin : de la (de la bière, de la laine)\n• Pluriel : des (des croissants, des gants)\n• Négatif : devient DE / D' (Je n'ai pas de beurre ; Nous n'avons pas d'argent)."
+      ],
+      [
+        "3. Les verbes essentiels (Essential verbs)",
+        "• Être (to be) : je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont.\n• Avoir (to have) : j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont.\n• Faire (to do/make) : je fais, tu fais, il/elle fait, nous faisons, vous faites, ils/elles font."
+      ],
+      [
+        "4. Les formules indispensables",
+        "• S'il vous plaît (Please)\n• Merci beaucoup (Thank you very much)\n• De rien (You're welcome)\n• Excusez-moi / Pardon (Excuse me)\n• C'est ça (That's right)\n• Comment ça va ? - Ça va bien ! (How are you? - Doing well!)"
+      ]
+    ],
+    "pronunciation": [
+      "Review of liaisons and vowels:",
+      "• Silent final consonants: gants, croissants, français, anglais (final s is silent unless liaised)",
+      "• Liaison: nous^avons (nooz-avohn), vous^êtes (vooz-et), les^amis (layz-amee)",
+      "• Elision: l'année (not la année), d'accord (not de accord), j'arrive (not je arrive)"
+    ],
+    "notes": [
+      "Weekly Synthesis Note: Congratulations on completing your first week of Assimil! In just 7 lessons, you have acquired fundamental vocabulary for navigation, ordering in cafés and shops, polite social exchanges, and the cornerstone grammar rules of gender, partitive articles, and auxiliary verbs."
+    ],
+    "exercises": [
+      "Test your recall: Translate into French:",
+      "1. Excuse me, where is the metro station? -> Pardon, où est la station de métro ?",
+      "2. Two coffees and two croissants, please. -> Deux cafés et deux croissants, s'il vous plaît.",
+      "3. We don't have any Italian cheese. -> Nous n'avons pas de fromage italien.",
+      "4. It's not on the left, it's on the right. -> Ce n'est pas à gauche, c'est à droite.",
+      "5. Well, neither do I! -> Alors, moi non plus !"
+    ]
+  }
+]

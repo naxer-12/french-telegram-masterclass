@@ -1,0 +1,17 @@
+{
+  "current_level": "A0",
+  "max_allowed_level": "A2",
+  "level_locked_until_user_approval": true,
+  "day_streak": 1,
+  "start_date": "2026-11-13T12:30:38.998677",
+  "daily_cards_target": 10,
+  "assimil_lesson_index": 6,
+  "phrasal_card_index": 2,
+  "review_status": {
+    "pending_confirmation": false,
+    "chat_cards_reviewed": true,
+    "anki_cards_completed": 20,
+    "last_delivery_timestamp": "2026-11-13T12:30:38.998688"
+  },
+  "history": []
+}
