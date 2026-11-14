@@ -2,6 +2,9 @@
 """
 Cloud Masterclass Runner (GitHub Actions / Linux / macOS)
 - Dispatches 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM.
+- Supports Curriculum Book Queue:
+    1. Assimil : New French with Ease (Lessons 1-113, A0-A2)
+    2. Assimil : Using French (Perfectionnement / Advanced B2-C1, Lessons 1-70)
 - Evening Accountability Check-in at 9:00 PM.
 - Works 100% free with 0 AI model usage, using pre-compiled curriculum & local/cached audio.
 """
@@ -11,19 +14,31 @@ import os
 import sys
 import re
 import subprocess
-from datetime import datetime
-import pytz
+from datetime import datetime, timezone, timedelta
+try:
+    import pytz
+except ImportError:
+    pytz = None
 
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "9050585287:AAE4z5C06wR5CBvfacHOuooeHhLJpybiLrk")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "8037176264")
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACKER_PATH = os.path.join(BASE_DIR, "french_curriculum_tracker.json")
+
+# Book 1: New French with Ease
 CATALOG_PATH = os.path.join(BASE_DIR, "assimil_audio_catalog.json")
 ASSIMIL_DB_PATH = os.path.join(BASE_DIR, "assimil_lessons_db.json")
-PHRASAL_DB_PATH = os.path.join(BASE_DIR, "phrasal_cards_db.json")
 AUDIO_DIR = os.path.join(BASE_DIR, "audio")
 PDF_PATH = os.path.join(BASE_DIR, "assimil_book.pdf")
+
+# Book 2: Using French (Advanced)
+CATALOG_ADVANCE_PATH = os.path.join(BASE_DIR, "assimil_advance_audio_catalog.json")
+ASSIMIL_ADVANCE_DB_PATH = os.path.join(BASE_DIR, "assimil_advance_lessons_db.json")
+AUDIO_ADVANCE_DIR = os.path.join(BASE_DIR, "audio_advance")
+PDF_ADVANCE_PATH = os.path.join(BASE_DIR, "using_french_book.pdf")
+
+PHRASAL_DB_PATH = os.path.join(BASE_DIR, "phrasal_cards_db.json")
 
 def safe_html(text):
     if not text:
@@ -45,15 +60,57 @@ def load_tracker():
     if os.path.exists(TRACKER_PATH):
         try:
             with open(TRACKER_PATH, "r", encoding="utf-8") as f:
-                return json.load(f)
+                tr = json.load(f)
+                if "active_book" not in tr:
+                    tr["active_book"] = "new_french_with_ease"
+                if "queue" not in tr:
+                    tr["queue"] = [
+                        {
+                            "id": "new_french_with_ease",
+                            "title": "Assimil : New French with Ease",
+                            "level": "A0-A2",
+                            "total_lessons": 113,
+                            "completed": False,
+                            "lesson_index": tr.get("assimil_lesson_index", 0)
+                        },
+                        {
+                            "id": "using_french",
+                            "title": "Assimil : Using French (Perfectionnement / Advanced)",
+                            "level": "B2-C1",
+                            "total_lessons": 70,
+                            "completed": False,
+                            "lesson_index": tr.get("using_french_lesson_index", 0)
+                        }
+                    ]
+                return tr
         except Exception:
             pass
     return {
+        "active_book": "new_french_with_ease",
         "current_level": "A0",
         "max_allowed_level": "A2",
         "level_locked_until_user_approval": True,
         "assimil_lesson_index": 0,
+        "using_french_lesson_index": 0,
         "phrasal_card_index": 0,
+        "queue": [
+            {
+                "id": "new_french_with_ease",
+                "title": "Assimil : New French with Ease",
+                "level": "A0-A2",
+                "total_lessons": 113,
+                "completed": False,
+                "lesson_index": 0
+            },
+            {
+                "id": "using_french",
+                "title": "Assimil : Using French (Perfectionnement / Advanced)",
+                "level": "B2-C1",
+                "total_lessons": 70,
+                "completed": False,
+                "lesson_index": 0
+            }
+        ],
         "review_status": {
             "pending_confirmation": False,
             "chat_cards_reviewed": True,
@@ -78,10 +135,32 @@ def save_audio_catalog(cat):
     with open(CATALOG_PATH, "w", encoding="utf-8") as f:
         json.dump(cat, f, indent=2, ensure_ascii=False)
 
+def load_audio_advance_catalog():
+    if os.path.exists(CATALOG_ADVANCE_PATH):
+        try:
+            with open(CATALOG_ADVANCE_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+def save_audio_advance_catalog(cat):
+    with open(CATALOG_ADVANCE_PATH, "w", encoding="utf-8") as f:
+        json.dump(cat, f, indent=2, ensure_ascii=False)
+
 def load_assimil_db():
     if os.path.exists(ASSIMIL_DB_PATH):
         try:
             with open(ASSIMIL_DB_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return []
+
+def load_assimil_advance_db():
+    if os.path.exists(ASSIMIL_ADVANCE_DB_PATH):
+        try:
+            with open(ASSIMIL_ADVANCE_DB_PATH, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception:
             pass
@@ -102,7 +181,7 @@ def get_assimil_lesson(lesson_num):
         if item.get("num") == lesson_num:
             return item
     
-    # Dynamic extraction from PDF
+    # Dynamic extraction from PDF fallback
     try:
         import pypdf
         if os.path.exists(PDF_PATH):
@@ -269,11 +348,8 @@ def check_incoming_updates():
         print("Error checking updates:", e)
     return tracker
 
-def deliver_assimil_lesson():
-    tracker = load_tracker()
+def deliver_new_french_lesson(tracker, current_idx):
     catalog = load_audio_catalog()
-    
-    current_idx = tracker.get("assimil_lesson_index", 0)
     lesson_num = (current_idx % 113) + 1
     lesson = get_assimil_lesson(lesson_num)
     
@@ -290,7 +366,7 @@ def deliver_assimil_lesson():
     pron_lines = "\n".join([f"• {p}" for p in lesson.get("pronunciation", [])])
     intro_txt = f"<i>{lesson['intro_note']}</i>\n\n" if lesson.get("intro_note") else ""
 
-    msg_part1 = f"""📘 <b>ASSIMIL : NEW FRENCH WITH EASE</b>
+    msg_part1 = f"""📘 <b>ASSIMIL : NEW FRENCH WITH EASE (A0-A2)</b>
 🇫🇷 <b>{lesson['french_title']}</b>
 🇬🇧 <b>{lesson['english_title']}</b>
 
@@ -326,12 +402,10 @@ ____
         entry = catalog[les_str]
         file_id = entry.get("file_id") if isinstance(entry, dict) else entry
         
-        # Check if file_id is available
         if file_id:
             print(f"Delivering Lesson {lesson['num']} audio via cached file_id...")
             send_audio(file_id, caption, is_file_id=True)
         else:
-            # Check local file in audio/ directory
             fname = entry.get("file_name", "")
             local_in_repo = os.path.join(AUDIO_DIR, fname) if fname else None
             if local_in_repo and os.path.exists(local_in_repo):
@@ -343,8 +417,139 @@ ____
                     save_audio_catalog(catalog)
 
     tracker["assimil_lesson_index"] = current_idx + 1
+    for b in tracker.get("queue", []):
+        if b.get("id") == "new_french_with_ease":
+            b["lesson_index"] = current_idx + 1
+            if current_idx + 1 >= 113:
+                b["completed"] = True
     save_tracker(tracker)
     print(f"✅ Delivered Assimil Lesson {lesson['num']}!")
+
+def deliver_using_french_lesson(tracker):
+    catalog = load_audio_advance_catalog()
+    current_idx = tracker.get("using_french_lesson_index", 0)
+    total_lessons = 70
+    
+    if current_idx >= total_lessons:
+        print("Using French completed! All books in queue finished.")
+        grad_msg = (
+            "🏆 <b>CHAPEAU BAS JAINAM ! YOU HAVE MASTERED ASSIMIL USING FRENCH !</b>\n\n"
+            "You have completed all 70 Advanced Lessons (B2-C1).\n"
+            "Your listening comprehension, French idiomatic fluency, and grammar mastery are officially top-tier! 🇫🇷✨"
+        )
+        send_msg(grad_msg)
+        return
+        
+    lesson_num = current_idx + 1
+    db = load_assimil_advance_db()
+    lesson = None
+    for item in db:
+        if item.get("num") == lesson_num:
+            lesson = item
+            break
+            
+    if not lesson:
+        print(f"Error: Could not find Using French lesson {lesson_num}")
+        return
+
+    # PART 1: Dialogue
+    dialogue_lines = []
+    for fr, en in lesson.get("dialogue", []):
+        if en:
+            dialogue_lines.append(f"<b>{fr}</b>\n<i>{en}</i>\n")
+        else:
+            dialogue_lines.append(f"<b>{fr}</b>\n")
+    dialogue_text = "\n".join(dialogue_lines)
+
+    msg_part1 = f"""📘 <b>ASSIMIL : USING FRENCH (ADVANCED B2-C1)</b>
+🇫🇷 <b>{lesson['french_title']}</b>
+🇬🇧 <b>{lesson['english_title']}</b>
+
+____
+
+{dialogue_text}"""
+
+    send_msg(msg_part1)
+
+    # PART 2: Notes & Grammar / Exercises
+    notes_list = [f"• {n}\n" for n in lesson.get("notes", [])]
+    notes_text = "\n".join(notes_list) if notes_list else "<i>(Voir révision générale hebdomadaire)</i>\n"
+
+    ex_list = [f"• {ex}" for ex in lesson.get("exercises", [])]
+    ex_text = "\n".join(ex_list) if ex_list else "<i>(Révisez le dialogue et écoutez attentivement les liaisons !)</i>"
+
+    msg_part2 = f"""💡 <b>NOTES & GRAMMAIRE ({lesson['french_title']}) :</b>
+{notes_text}
+____
+✏️ <b>EXERCICES & PRATIQUE :</b>
+{ex_text}"""
+
+    send_msg(msg_part2)
+
+    # PART 3: Official Studio Audio Track
+    les_str = str(lesson["num"])
+    caption = f"🎧 <b>Assimil Using French • {lesson['french_title']} (Audio Officiel Studio Assimil)</b>"
+
+    if les_str in catalog:
+        entry = catalog[les_str]
+        file_id = entry.get("file_id") if isinstance(entry, dict) else entry
+        if file_id:
+            print(f"Delivering Using French Lesson {lesson['num']} audio via cached file_id...")
+            send_audio(file_id, caption, is_file_id=True)
+        else:
+            fname = entry.get("file_name", "")
+            local_path = os.path.join(AUDIO_ADVANCE_DIR, fname) if fname else None
+            if local_path and os.path.exists(local_path):
+                print(f"Uploading Using French Lesson {lesson['num']} audio from {local_path}...")
+                new_fid = send_audio(local_path, caption, is_file_id=False)
+                if new_fid:
+                    entry["file_id"] = new_fid
+                    catalog[les_str] = entry
+                    save_audio_advance_catalog(catalog)
+
+    tracker["using_french_lesson_index"] = current_idx + 1
+    for b in tracker.get("queue", []):
+        if b.get("id") == "using_french":
+            b["lesson_index"] = current_idx + 1
+            if current_idx + 1 >= total_lessons:
+                b["completed"] = True
+    save_tracker(tracker)
+    print(f"✅ Delivered Assimil Using French Lesson {lesson['num']}!")
+
+def deliver_assimil_lesson():
+    tracker = load_tracker()
+    active_book = tracker.get("active_book", "new_french_with_ease")
+    
+    if active_book == "new_french_with_ease":
+        current_idx = tracker.get("assimil_lesson_index", 0)
+        total_lessons = 113
+        
+        # Check if Book 1 is completed
+        if current_idx >= total_lessons:
+            print("Book 1 (New French with Ease) completed! Transitioning queue to Using French...")
+            active_book = "using_french"
+            tracker["active_book"] = "using_french"
+            tracker["current_level"] = "B2"
+            
+            promo_msg = (
+                "🎓 <b>FÉLICITATIONS JAINAM ! CURRICULUM MILESTONE REACHED !</b>\n\n"
+                "You have officially completed all <b>113 Lessons of Assimil : New French with Ease (A0-A2)</b>!\n\n"
+                "📚 <b>Advancing to Next Book in Queue:</b>\n"
+                "📘 <b>Assimil : Using French (Perfectionnement Français / Advanced B2-C1)</b>\n"
+                "• 70 Advanced Masterclass Lessons\n"
+                "• Complex idiomatic constructions & literary nuances\n"
+                "• Official Studio Audio Recordings\n\n"
+                "<i>Beginning Lesson 1 now...</i> 🚀"
+            )
+            send_msg(promo_msg)
+            save_tracker(tracker)
+            deliver_using_french_lesson(tracker)
+            return
+        else:
+            deliver_new_french_lesson(tracker, current_idx)
+            
+    elif active_book == "using_french":
+        deliver_using_french_lesson(tracker)
 
 def deliver_phrasal_card():
     tracker = load_tracker()
@@ -420,12 +625,10 @@ def run_hourly_dispatch():
     tracker = check_incoming_updates()
 
     # Get current hour in IST timezone
-    tz_ist = pytz.timezone("Asia/Kolkata") if "pytz" in sys.modules else None
+    tz_ist = pytz.timezone("Asia/Kolkata") if pytz else None
     if tz_ist:
         current_hour = datetime.now(tz_ist).hour
     else:
-        # Fallback using UTC offset +5.5 hours
-        from datetime import timezone, timedelta
         current_hour = datetime.now(timezone(timedelta(hours=5, minutes=30))).hour
 
     print(f"Dispatching for Hour: {current_hour}:00 IST...")
@@ -459,6 +662,9 @@ def main():
         action = sys.argv[1]
         if action == "assimil":
             deliver_assimil_lesson()
+        elif action == "advance":
+            tracker = load_tracker()
+            deliver_using_french_lesson(tracker)
         elif action == "phrasal":
             deliver_phrasal_card()
         elif action == "evening":
