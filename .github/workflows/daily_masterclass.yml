@@ -2,8 +2,10 @@ name: Daily French Masterclass
 
 on:
   schedule:
-    # Runs hour-by-hour from 7:00 AM to 4:00 PM IST (1:30 - 10:30 UTC), plus 9:00 PM IST (15:30 UTC)
-    - cron: '30 1,2,3,4,5,6,7,8,9,10,15 * * *'
+    # Hourly dispatches 7:00 AM to 4:00 PM IST (1:30 to 10:30 UTC)
+    - cron: '30 1-10 * * *'
+    # Evening Review Check-in at 9:00 PM IST (15:30 UTC)
+    - cron: '30 15 * * *'
   workflow_dispatch:
 
 jobs:
@@ -38,5 +40,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add french_curriculum_tracker.json assimil_audio_catalog.json assimil_lessons_db.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update curriculum progress [skip ci]" && git push)
+          git add french_curriculum_tracker.json assimil_audio_catalog.json assimil_lessons_db.json assimil_advance_audio_catalog.json assimil_advance_lessons_db.json phrasal_cards_db.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update curriculum progress" && git push)
