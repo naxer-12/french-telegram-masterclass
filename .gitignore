@@ -1,0 +1,5 @@
+masterclass.log
+masterclass_launchd.log
+__pycache__/
+*.pyc
+.DS_Store
