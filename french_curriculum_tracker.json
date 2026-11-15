@@ -13,7 +13,7 @@
       "level": "A0-A2",
       "total_lessons": 113,
       "completed": false,
-      "lesson_index": 7
+      "lesson_index": 8
     },
     {
       "id": "using_french",
@@ -24,7 +24,7 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 7,
+  "assimil_lesson_index": 8,
   "using_french_lesson_index": 0,
   "phrasal_card_index": 3,
   "review_status": {
