@@ -620,18 +620,22 @@ It's time to log your progress for today's French practice:
     save_tracker(tracker)
     print("✅ Evening check-in sent.")
 
-def run_hourly_dispatch():
+def run_hourly_dispatch(force=False):
     tracker = load_tracker()
     tracker = check_incoming_updates()
 
-    # Get current hour in IST timezone
+    # Get current time in IST timezone
     tz_ist = pytz.timezone("Asia/Kolkata") if pytz else None
-    if tz_ist:
-        current_hour = datetime.now(tz_ist).hour
-    else:
-        current_hour = datetime.now(timezone(timedelta(hours=5, minutes=30))).hour
+    now_ist = datetime.now(tz_ist) if tz_ist else datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    current_hour = now_ist.hour
+    slot_key = now_ist.strftime("%Y-%m-%d_%H")
 
-    print(f"Dispatching for Hour: {current_hour}:00 IST...")
+    print(f"Dispatching for Hour: {current_hour}:00 IST (Slot: {slot_key})...")
+
+    # Idempotency check: prevent duplicate deliveries within the same hour
+    if not force and tracker.get("last_delivered_slot") == slot_key:
+        print(f"ℹ️ Slot {slot_key} already delivered. Skipping duplicate dispatch.")
+        return
 
     # Gatekeeping at 7:00 AM
     if current_hour == 7:
@@ -652,10 +656,15 @@ def run_hourly_dispatch():
     # 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM (16:00)
     if current_hour in [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]:
         deliver_assimil_lesson()
-    elif current_hour == 21:
+    elif current_hour in [21, 22]:
         send_evening_checkin()
     else:
         deliver_phrasal_card()
+
+    tracker = load_tracker()
+    tracker["last_delivered_slot"] = slot_key
+    tracker["review_status"]["last_delivery_timestamp"] = now_ist.isoformat()
+    save_tracker(tracker)
 
 def main():
     if len(sys.argv) > 1:
