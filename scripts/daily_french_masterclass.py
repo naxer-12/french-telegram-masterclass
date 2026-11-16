@@ -632,6 +632,16 @@ def run_hourly_dispatch(force=False):
 
     print(f"Dispatching for Hour: {current_hour}:00 IST (Slot: {slot_key})...")
 
+    # Weekday check: Monday (0) through Friday (4) only (matches cron 1-5)
+    if not force and now_ist.weekday() >= 5:
+        print(f"ℹ️ Weekend ({now_ist.strftime('%A')}) detected. Masterclass runs Monday–Friday (1-5). Skipping.")
+        return
+
+    # Active hours check: 7:00 AM to 9:00 PM IST (hours 7-21)
+    if not force and (current_hour < 7 or current_hour > 21):
+        print(f"ℹ️ Current hour {current_hour}:00 IST is outside masterclass active window (07:00 - 21:00). Skipping.")
+        return
+
     # Idempotency check: prevent duplicate deliveries within the same hour
     if not force and tracker.get("last_delivered_slot") == slot_key:
         print(f"ℹ️ Slot {slot_key} already delivered. Skipping duplicate dispatch.")
@@ -654,12 +664,15 @@ def run_hourly_dispatch(force=False):
             return
 
     # 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM (16:00)
-    if current_hour in [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]:
+    if 7 <= current_hour <= 16:
         deliver_assimil_lesson()
+    elif 17 <= current_hour <= 20:
+        deliver_phrasal_card()
     elif current_hour in [21, 22]:
         send_evening_checkin()
     else:
-        deliver_phrasal_card()
+        print(f"ℹ️ Hour {current_hour} not assigned to any masterclass batch.")
+        return
 
     tracker = load_tracker()
     tracker["last_delivered_slot"] = slot_key
