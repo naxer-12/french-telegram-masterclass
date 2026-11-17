@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import re
+import time
 import subprocess
 import unicodedata
 from datetime import datetime, timezone, timedelta
@@ -274,29 +275,89 @@ def _do_send_msg(clean_text, reply_markup=None):
     except Exception:
         pass
 
+def balance_html_chunks(text, max_len=3500):
+    lines = text.split("\n")
+    blocks = []
+    for l in lines:
+        if len(l) > max_len:
+            words = l.split(" ")
+            cur_line = []
+            cur_line_len = 0
+            for w in words:
+                if cur_line_len + len(w) + 1 > max_len:
+                    blocks.append(" ".join(cur_line))
+                    cur_line = [w]
+                    cur_line_len = len(w) + 1
+                else:
+                    cur_line.append(w)
+                    cur_line_len += len(w) + 1
+            if cur_line:
+                blocks.append(" ".join(cur_line))
+        else:
+            blocks.append(l)
+
+    raw_chunks = []
+    cur_chunk = []
+    cur_len = 0
+    for b in blocks:
+        if cur_len + len(b) + 1 > max_len and cur_chunk:
+            raw_chunks.append("\n".join(cur_chunk))
+            cur_chunk = [b]
+            cur_len = len(b) + 1
+        else:
+            cur_chunk.append(b)
+            cur_len += len(b) + 1
+    if cur_chunk:
+        raw_chunks.append("\n".join(cur_chunk))
+
+    if len(raw_chunks) <= 1:
+        return raw_chunks
+
+    final_chunks = []
+    open_tags = []
+
+    for chunk in raw_chunks:
+        prefix = "".join(open_tags)
+        chunk_content = prefix + chunk
+        
+        current_stack = []
+        for match in re.finditer(r'<(\/)?([a-zA-Z0-9]+)([^>]*)>', chunk_content):
+            is_closing = bool(match.group(1))
+            tag_name = match.group(2).lower()
+            full_tag = match.group(0)
+            
+            if is_closing:
+                for idx in range(len(current_stack) - 1, -1, -1):
+                    if current_stack[idx][0] == tag_name:
+                        current_stack.pop(idx)
+                        break
+            else:
+                current_stack.append((tag_name, full_tag))
+
+        suffix = "".join([f"</{tag_name}>" for tag_name, _ in reversed(current_stack)])
+        final_chunks.append(chunk_content + suffix)
+        open_tags = [full_tag for tag_name, full_tag in current_stack]
+
+    return final_chunks
+
 def send_msg(text, reply_markup=None):
     clean_text = safe_html(text)
-    if len(clean_text) <= 3900:
+    if len(clean_text) <= 3500:
         _do_send_msg(clean_text, reply_markup)
-    else:
-        # Split into chunks cleanly at newlines to respect Telegram 4096-char limit
-        lines = clean_text.split("\n")
-        chunks = []
-        cur = []
-        cur_len = 0
-        for l in lines:
-            if cur_len + len(l) + 1 > 3800:
-                chunks.append("\n".join(cur))
-                cur = [l]
-                cur_len = len(l) + 1
-            else:
-                cur.append(l)
-                cur_len += len(l) + 1
-        if cur:
-            chunks.append("\n".join(cur))
-        for i, chunk in enumerate(chunks):
-            markup = reply_markup if i == len(chunks) - 1 else None
-            _do_send_msg(chunk, markup)
+        return
+
+    chunks = balance_html_chunks(clean_text, max_len=3500)
+    for i, chunk in enumerate(chunks):
+        markup = reply_markup if i == len(chunks) - 1 else None
+        if len(chunks) > 1:
+            header = f"<i>[Partie {i+1}/{len(chunks)}]</i>\n\n" if i > 0 else ""
+            footer = f"\n\n<i>(Suite ci-dessous... {i+1}/{len(chunks)})</i>" if i < len(chunks) - 1 else ""
+            chunk_to_send = header + chunk + footer
+        else:
+            chunk_to_send = chunk
+        _do_send_msg(chunk_to_send, markup)
+        if i < len(chunks) - 1:
+            time.sleep(0.35)
 
 def send_audio(file_or_id, caption, is_file_id=False):
     clean_caption = safe_html(caption)
@@ -540,7 +601,23 @@ ____
             send_audio(file_id, caption, is_file_id=True)
         else:
             fname = entry.get("file_name", "")
-            local_path = os.path.join(AUDIO_ADVANCE_DIR, fname) if fname else None
+            local_path = None
+            if fname:
+                for candidate in [
+                    os.path.join(AUDIO_ADVANCE_DIR, fname),
+                    os.path.join(AUDIO_ADVANCE_DIR, unicodedata.normalize("NFC", fname)),
+                    os.path.join(AUDIO_ADVANCE_DIR, unicodedata.normalize("NFD", fname)),
+                ]:
+                    if os.path.exists(candidate):
+                        local_path = candidate
+                        break
+            if not local_path and os.path.exists(AUDIO_ADVANCE_DIR):
+                for f in os.listdir(AUDIO_ADVANCE_DIR):
+                    if f.endswith(".mp3"):
+                        m_les = re.search(r'(\d+)', f)
+                        if m_les and int(m_les.group(1)) == lesson["num"]:
+                            local_path = os.path.join(AUDIO_ADVANCE_DIR, f)
+                            break
             if local_path and os.path.exists(local_path):
                 print(f"Uploading Using French Lesson {lesson['num']} audio from {local_path}...")
                 new_fid = send_audio(local_path, caption, is_file_id=False)
