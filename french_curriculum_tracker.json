@@ -28,11 +28,11 @@
   "using_french_lesson_index": 0,
   "phrasal_card_index": 4,
   "review_status": {
-    "pending_confirmation": false,
+    "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-11-17T20:00:43.413585+05:30"
+    "last_delivery_timestamp": "2026-11-17T21:00:39.497025+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-11-17_20"
+  "last_delivered_slot": "2026-11-17_21"
 }
