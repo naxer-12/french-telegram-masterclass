@@ -3,7 +3,7 @@
   "current_level": "A0",
   "max_allowed_level": "C1",
   "level_locked_until_user_approval": false,
-  "day_streak": 1,
+  "day_streak": 0,
   "start_date": "2026-11-13T12:30:38.998677",
   "daily_cards_target": 10,
   "queue": [
@@ -13,7 +13,7 @@
       "level": "A0-A2",
       "total_lessons": 113,
       "completed": false,
-      "lesson_index": 10
+      "lesson_index": 0
     },
     {
       "id": "using_french",
@@ -24,15 +24,15 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 10,
+  "assimil_lesson_index": 0,
   "using_french_lesson_index": 0,
-  "phrasal_card_index": 8,
+  "phrasal_card_index": 0,
   "review_status": {
     "pending_confirmation": false,
-    "chat_cards_reviewed": true,
-    "anki_cards_completed": 20,
-    "last_delivery_timestamp": "2026-11-17T07:00:42.503912+05:30"
+    "chat_cards_reviewed": false,
+    "anki_cards_completed": 0,
+    "last_delivery_timestamp": null
   },
   "history": [],
-  "last_delivered_slot": "2026-11-17_07"
+  "last_delivered_slot": null
 }
