@@ -14,6 +14,7 @@ import os
 import sys
 import re
 import subprocess
+import unicodedata
 from datetime import datetime, timezone, timedelta
 try:
     import pytz
@@ -256,8 +257,7 @@ def get_assimil_lesson(lesson_num):
 
     return None
 
-def send_msg(text, reply_markup=None):
-    clean_text = safe_html(text)
+def _do_send_msg(clean_text, reply_markup=None):
     cmd = [
         "curl", "-s", "-X", "POST", f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
         "-d", f"chat_id={CHAT_ID}",
@@ -273,6 +273,30 @@ def send_msg(text, reply_markup=None):
             print("Telegram send_msg error:", j)
     except Exception:
         pass
+
+def send_msg(text, reply_markup=None):
+    clean_text = safe_html(text)
+    if len(clean_text) <= 3900:
+        _do_send_msg(clean_text, reply_markup)
+    else:
+        # Split into chunks cleanly at newlines to respect Telegram 4096-char limit
+        lines = clean_text.split("\n")
+        chunks = []
+        cur = []
+        cur_len = 0
+        for l in lines:
+            if cur_len + len(l) + 1 > 3800:
+                chunks.append("\n".join(cur))
+                cur = [l]
+                cur_len = len(l) + 1
+            else:
+                cur.append(l)
+                cur_len += len(l) + 1
+        if cur:
+            chunks.append("\n".join(cur))
+        for i, chunk in enumerate(chunks):
+            markup = reply_markup if i == len(chunks) - 1 else None
+            _do_send_msg(chunk, markup)
 
 def send_audio(file_or_id, caption, is_file_id=False):
     clean_caption = safe_html(caption)
@@ -407,7 +431,25 @@ ____
             send_audio(file_id, caption, is_file_id=True)
         else:
             fname = entry.get("file_name", "")
-            local_in_repo = os.path.join(AUDIO_DIR, fname) if fname else None
+            local_in_repo = None
+            if fname:
+                for candidate in [
+                    os.path.join(AUDIO_DIR, fname),
+                    os.path.join(AUDIO_DIR, unicodedata.normalize("NFC", fname)),
+                    os.path.join(AUDIO_DIR, unicodedata.normalize("NFD", fname)),
+                ]:
+                    if os.path.exists(candidate):
+                        local_in_repo = candidate
+                        break
+            if not local_in_repo and os.path.exists(AUDIO_DIR):
+                for f in os.listdir(AUDIO_DIR):
+                    if f.endswith(".mp3"):
+                        norm_f = unicodedata.normalize("NFC", f)
+                        m_les = re.search(r'Le[çc]on\s*(\d+)', norm_f, re.IGNORECASE)
+                        if m_les and int(m_les.group(1)) == lesson["num"]:
+                            local_in_repo = os.path.join(AUDIO_DIR, f)
+                            break
+
             if local_in_repo and os.path.exists(local_in_repo):
                 print(f"Uploading Lesson {lesson['num']} audio from {local_in_repo}...")
                 new_fid = send_audio(local_in_repo, caption, is_file_id=False)
