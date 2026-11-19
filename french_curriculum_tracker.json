@@ -13,7 +13,7 @@
       "level": "A0-A2",
       "total_lessons": 113,
       "completed": false,
-      "lesson_index": 22
+      "lesson_index": 23
     },
     {
       "id": "using_french",
@@ -24,15 +24,15 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 22,
+  "assimil_lesson_index": 23,
   "using_french_lesson_index": 0,
   "phrasal_card_index": 8,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-11-19T11:00:38.672501+05:30"
+    "last_delivery_timestamp": "2026-11-19T12:00:40.144027+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-11-19_11"
+  "last_delivered_slot": "2026-11-19_12"
 }
