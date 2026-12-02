@@ -26,13 +26,13 @@
   ],
   "assimil_lesson_index": 108,
   "using_french_lesson_index": 0,
-  "phrasal_card_index": 45,
+  "phrasal_card_index": 46,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-12-02T17:00:52.505287+05:30"
+    "last_delivery_timestamp": "2026-12-02T18:00:41.804616+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-02_17"
+  "last_delivered_slot": "2026-12-02_18"
 }
