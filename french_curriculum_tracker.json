@@ -12,8 +12,8 @@
       "title": "Assimil : New French with Ease",
       "level": "A0-A2",
       "total_lessons": 113,
-      "completed": false,
-      "lesson_index": 112
+      "completed": true,
+      "lesson_index": 113
     },
     {
       "id": "using_french",
@@ -24,15 +24,15 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 112,
+  "assimil_lesson_index": 113,
   "using_french_lesson_index": 0,
   "phrasal_card_index": 48,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-12-03T11:00:43.931615+05:30"
+    "last_delivery_timestamp": "2026-12-03T12:00:41.268569+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-03_11"
+  "last_delivered_slot": "2026-12-03_12"
 }
