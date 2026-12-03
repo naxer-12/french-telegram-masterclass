@@ -1,6 +1,6 @@
 {
-  "active_book": "new_french_with_ease",
-  "current_level": "A0",
+  "active_book": "using_french",
+  "current_level": "B2",
   "max_allowed_level": "C1",
   "level_locked_until_user_approval": false,
   "day_streak": 0,
@@ -21,18 +21,18 @@
       "level": "B2-C1",
       "total_lessons": 70,
       "completed": false,
-      "lesson_index": 0
+      "lesson_index": 1
     }
   ],
   "assimil_lesson_index": 113,
-  "using_french_lesson_index": 0,
+  "using_french_lesson_index": 1,
   "phrasal_card_index": 48,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-12-03T12:00:41.268569+05:30"
+    "last_delivery_timestamp": "2026-12-03T13:00:42.341162+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-03_12"
+  "last_delivered_slot": "2026-12-03_13"
 }
