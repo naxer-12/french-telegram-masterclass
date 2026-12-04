@@ -21,18 +21,18 @@
       "level": "B2-C1",
       "total_lessons": 70,
       "completed": false,
-      "lesson_index": 8
+      "lesson_index": 9
     }
   ],
   "assimil_lesson_index": 113,
-  "using_french_lesson_index": 8,
+  "using_french_lesson_index": 9,
   "phrasal_card_index": 52,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-12-04T11:00:40.024673+05:30"
+    "last_delivery_timestamp": "2026-12-04T12:00:42.943926+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-04_11"
+  "last_delivered_slot": "2026-12-04_12"
 }
