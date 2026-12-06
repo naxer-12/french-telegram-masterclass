@@ -390,6 +390,17 @@ def send_audio(file_or_id, caption, is_file_id=False):
         print("send_audio error:", e)
     return None
 
+def answer_callback_query(callback_id, text=""):
+    if not callback_id:
+        return
+    cmd = [
+        "curl", "-s", "-X", "POST", f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery",
+        "-d", f"callback_query_id={callback_id}"
+    ]
+    if text:
+        cmd.extend(["--data-urlencode", f"text={text}"])
+    subprocess.run(cmd, capture_output=True, text=True)
+
 def check_incoming_updates():
     tracker = load_tracker()
     cmd = ["curl", "-s", f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates"]
@@ -407,26 +418,35 @@ def check_incoming_updates():
                 max_update_id = up_id
 
             msg = u.get("message", {})
-            text = (msg.get("text") or "").lower()
+            text = (msg.get("text") or "").lower().strip()
             callback = u.get("callback_query", {})
 
-            if callback and callback.get("data") == "reviewed_all":
-                tracker["review_status"]["chat_cards_reviewed"] = True
-                tracker["review_status"]["pending_confirmation"] = False
-
-            if text:
-                if any(w in text for w in ["yes", "reviewed", "done", "oui", "completed"]):
+            if callback:
+                cb_id = callback.get("id")
+                cb_data = callback.get("data")
+                if cb_data == "reviewed_all":
                     tracker["review_status"]["chat_cards_reviewed"] = True
                     tracker["review_status"]["pending_confirmation"] = False
+                    tracker["review_status"]["pending_task"] = None
+                    answer_callback_query(cb_id, "✅ Awesome! Next lesson unlocked.")
+                elif cb_data == "pending":
+                    answer_callback_query(cb_id, "⏳ No rush! Click Yes when you're ready.")
+
+            if text:
+                if any(re.search(rf'\b{w}\b', text) for w in ["yes", "reviewed", "done", "oui", "completed", "finished", "finish", "ok", "next", "ready"]):
+                    tracker["review_status"]["chat_cards_reviewed"] = True
+                    tracker["review_status"]["pending_confirmation"] = False
+                    tracker["review_status"]["pending_task"] = None
                 
-                m_anki = re.search(r'(\d+)\s*(?:anki|cards|card)?', text)
+                m_anki = re.search(r'(?:^\s*(\d+)\s*$|(\d+)\s*(?:anki|cards|card))', text)
                 if m_anki:
-                    cards_count = int(m_anki.group(1))
+                    cards_count = int(m_anki.group(1) or m_anki.group(2))
                     tracker["review_status"]["anki_cards_completed"] = cards_count
                     tracker["review_status"]["pending_confirmation"] = False
+                    tracker["review_status"]["pending_task"] = None
 
         if max_update_id > 0:
-            subprocess.run(["curl", "-s", f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates?offset={max_update_id + 1}"])
+            subprocess.run(["curl", "-s", f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates?offset={max_update_id + 1}"], capture_output=True, text=True)
 
         save_tracker(tracker)
     except Exception as e:
@@ -525,6 +545,9 @@ ____
             b["lesson_index"] = current_idx + 1
             if current_idx + 1 >= 113:
                 b["completed"] = True
+    tracker["review_status"]["pending_confirmation"] = True
+    tracker["review_status"]["chat_cards_reviewed"] = False
+    tracker["review_status"]["pending_task"] = lesson["french_title"]
     save_tracker(tracker)
     print(f"✅ Delivered Assimil Lesson {lesson['num']}!")
 
@@ -632,6 +655,9 @@ ____
             b["lesson_index"] = current_idx + 1
             if current_idx + 1 >= total_lessons:
                 b["completed"] = True
+    tracker["review_status"]["pending_confirmation"] = True
+    tracker["review_status"]["chat_cards_reviewed"] = False
+    tracker["review_status"]["pending_task"] = lesson["french_title"]
     save_tracker(tracker)
     print(f"✅ Delivered Assimil Using French Lesson {lesson['num']}!")
 
@@ -712,6 +738,9 @@ Let's see some examples!
 
     send_msg(msg)
     tracker["phrasal_card_index"] = idx + 1
+    tracker["review_status"]["pending_confirmation"] = True
+    tracker["review_status"]["chat_cards_reviewed"] = False
+    tracker["review_status"]["pending_task"] = f"Phrasal Card : {card['french']}"
     save_tracker(tracker)
     print(f"✅ Delivered Phrasal Card: {card['french']}")
 
@@ -738,6 +767,23 @@ It's time to log your progress for today's French practice:
     tracker["review_status"]["chat_cards_reviewed"] = False
     save_tracker(tracker)
     print("✅ Evening check-in sent.")
+
+def send_task_confirmation_card(tracker):
+    pending_task = tracker.get("review_status", {}).get("pending_task")
+    task_line = f"\n📌 <b>Pending Task:</b> {pending_task}\n" if pending_task else ""
+    nudge = (
+        "⏸ <b>Action Required Before Moving Forward</b>\n"
+        f"{task_line}\n"
+        "Have you finished the current task?\n\n"
+        "👉 <i>Click <b>Yes</b> below (or reply 'yes' / 'done') once you have finished, and the next lesson/card will be sent!</i>"
+    )
+    markup = {
+        "inline_keyboard": [
+            [{"text": "✅ Yes, I finished!", "callback_data": "reviewed_all"}],
+            [{"text": "⏳ Still working on it", "callback_data": "pending"}]
+        ]
+    }
+    send_msg(nudge, reply_markup=markup)
 
 def run_hourly_dispatch(force=False):
     tracker = load_tracker()
@@ -766,21 +812,16 @@ def run_hourly_dispatch(force=False):
         print(f"ℹ️ Slot {slot_key} already delivered. Skipping duplicate dispatch.")
         return
 
-    # Gatekeeping at 7:00 AM
-    if current_hour == 7:
-        if tracker["review_status"].get("pending_confirmation", False):
-            nudge = (
-                "⚠️ <b>Action Required Before Starting Today's Masterclass!</b>\n\n"
-                "Bonjour Jainam ! It's 7:00 AM, but <b>yesterday's review is still pending</b>.\n\n"
-                "We hold off releasing today's cards until yesterday's review is logged:\n"
-                "1️⃣ Have you reviewed yesterday's cards?\n"
-                "2️⃣ How many Anki cards did you complete?\n\n"
-                "👉 <i>Please reply to unlock today's lessons!</i>"
-            )
-            markup = {"inline_keyboard": [[{"text": "✅ I reviewed all cards!", "callback_data": "reviewed_all"}]]}
-            send_msg(nudge, reply_markup=markup)
-            print("Gatekeeping active: Yesterday's review pending.")
+    # Strict task-completion gatekeeping: do not send new content until user confirms completion
+    if tracker.get("review_status", {}).get("pending_confirmation", False):
+        if not force and tracker.get("last_nudge_slot") == slot_key:
+            print(f"ℹ️ Confirmation card already sent for slot {slot_key}. Waiting for user response.")
             return
+        send_task_confirmation_card(tracker)
+        tracker["last_nudge_slot"] = slot_key
+        save_tracker(tracker)
+        print("⏸ Gatekeeping active: Waiting for user confirmation before sending next content.")
+        return
 
     # 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM (16:00)
     if 7 <= current_hour <= 16:

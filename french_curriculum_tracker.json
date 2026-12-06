@@ -1,10 +1,10 @@
 {
-  "active_book": "using_french",
-  "current_level": "B2",
+  "active_book": "new_french_with_ease",
+  "current_level": "A0",
   "max_allowed_level": "C1",
   "level_locked_until_user_approval": false,
   "day_streak": 0,
-  "start_date": "2026-11-13T12:30:38.998677",
+  "start_date": "2026-12-06T07:05:00",
   "daily_cards_target": 10,
   "queue": [
     {
@@ -12,8 +12,8 @@
       "title": "Assimil : New French with Ease",
       "level": "A0-A2",
       "total_lessons": 113,
-      "completed": true,
-      "lesson_index": 113
+      "completed": false,
+      "lesson_index": 1
     },
     {
       "id": "using_french",
@@ -21,18 +21,20 @@
       "level": "B2-C1",
       "total_lessons": 70,
       "completed": false,
-      "lesson_index": 13
+      "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 113,
-  "using_french_lesson_index": 13,
-  "phrasal_card_index": 56,
+  "assimil_lesson_index": 1,
+  "using_french_lesson_index": 0,
+  "phrasal_card_index": 0,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "last_delivery_timestamp": "2026-12-04T21:00:43.482510+05:30"
+    "pending_task": "PREMIÈRE LEÇON : À Paris",
+    "last_delivery_timestamp": null
   },
   "history": [],
-  "last_delivered_slot": "2026-12-04_21"
+  "last_delivered_slot": null,
+  "last_nudge_slot": null
 }
