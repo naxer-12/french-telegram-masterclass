@@ -453,6 +453,18 @@ def check_incoming_updates():
         print("Error checking updates:", e)
     return tracker
 
+def get_ist_now():
+    tz_ist = pytz.timezone("Asia/Kolkata") if pytz else None
+    return datetime.now(tz_ist) if tz_ist else datetime.now(timezone(timedelta(hours=5, minutes=30)))
+
+def increment_daily_assimil_count(tracker):
+    today_str = get_ist_now().strftime("%Y-%m-%d")
+    if tracker.get("daily_assimil_date") != today_str:
+        tracker["daily_assimil_date"] = today_str
+        tracker["daily_assimil_count"] = 1
+    else:
+        tracker["daily_assimil_count"] = tracker.get("daily_assimil_count", 0) + 1
+
 def deliver_new_french_lesson(tracker, current_idx):
     catalog = load_audio_catalog()
     lesson_num = (current_idx % 113) + 1
@@ -548,6 +560,7 @@ ____
     tracker["review_status"]["pending_confirmation"] = True
     tracker["review_status"]["chat_cards_reviewed"] = False
     tracker["review_status"]["pending_task"] = lesson["french_title"]
+    increment_daily_assimil_count(tracker)
     save_tracker(tracker)
     print(f"✅ Delivered Assimil Lesson {lesson['num']}!")
 
@@ -658,6 +671,7 @@ ____
     tracker["review_status"]["pending_confirmation"] = True
     tracker["review_status"]["chat_cards_reviewed"] = False
     tracker["review_status"]["pending_task"] = lesson["french_title"]
+    increment_daily_assimil_count(tracker)
     save_tracker(tracker)
     print(f"✅ Delivered Assimil Using French Lesson {lesson['num']}!")
 
@@ -790,10 +804,15 @@ def run_hourly_dispatch(force=False):
     tracker = check_incoming_updates()
 
     # Get current time in IST timezone
-    tz_ist = pytz.timezone("Asia/Kolkata") if pytz else None
-    now_ist = datetime.now(tz_ist) if tz_ist else datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    now_ist = get_ist_now()
     current_hour = now_ist.hour
+    today_str = now_ist.strftime("%Y-%m-%d")
     slot_key = now_ist.strftime("%Y-%m-%d_%H")
+
+    if tracker.get("daily_assimil_date") != today_str:
+        tracker["daily_assimil_date"] = today_str
+        tracker["daily_assimil_count"] = 0
+        save_tracker(tracker)
 
     print(f"Dispatching for Hour: {current_hour}:00 IST (Slot: {slot_key})...")
 
@@ -823,11 +842,12 @@ def run_hourly_dispatch(force=False):
         print("⏸ Gatekeeping active: Waiting for user confirmation before sending next content.")
         return
 
-    # 10 Assimil lessons daily hour-by-hour from 7:00 AM to 4:00 PM (16:00)
-    if 7 <= current_hour <= 16:
-        deliver_assimil_lesson()
-    elif 17 <= current_hour <= 20:
-        deliver_phrasal_card()
+    # 2 Assimil lessons per day, and Phrasal Cards for the rest of the active hours (07:00 - 20:00)
+    if 7 <= current_hour <= 20:
+        if tracker.get("daily_assimil_count", 0) < 2:
+            deliver_assimil_lesson()
+        else:
+            deliver_phrasal_card()
     elif current_hour in [21, 22]:
         send_evening_checkin()
     else:
