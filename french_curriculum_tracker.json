@@ -6,8 +6,8 @@
   "day_streak": 0,
   "start_date": "2026-12-06T09:50:00",
   "daily_cards_target": 10,
-  "daily_assimil_date": "2026-12-06",
-  "daily_assimil_count": 1,
+  "daily_assimil_date": "2026-12-07",
+  "daily_assimil_count": 0,
   "queue": [
     {
       "id": "new_french_with_ease",
@@ -38,5 +38,5 @@
   },
   "history": [],
   "last_delivered_slot": null,
-  "last_nudge_slot": null
+  "last_nudge_slot": "2026-12-07_07"
 }
