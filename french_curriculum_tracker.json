@@ -6,7 +6,7 @@
   "day_streak": 0,
   "start_date": "2026-12-06T09:50:00",
   "daily_cards_target": 10,
-  "daily_assimil_date": "2026-12-16",
+  "daily_assimil_date": "2026-12-17",
   "daily_assimil_count": 0,
   "queue": [
     {
@@ -38,5 +38,5 @@
   },
   "history": [],
   "last_delivered_slot": "2026-12-11_10",
-  "last_nudge_slot": "2026-12-16_21"
+  "last_nudge_slot": "2026-12-17_07"
 }
