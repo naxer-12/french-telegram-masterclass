@@ -7,7 +7,7 @@
   "start_date": "2026-12-06T09:50:00",
   "daily_cards_target": 10,
   "daily_assimil_date": "2026-12-24",
-  "daily_assimil_count": 1,
+  "daily_assimil_count": 2,
   "queue": [
     {
       "id": "new_french_with_ease",
@@ -15,7 +15,7 @@
       "level": "A0-A2",
       "total_lessons": 113,
       "completed": false,
-      "lesson_index": 3
+      "lesson_index": 4
     },
     {
       "id": "using_french",
@@ -26,17 +26,17 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 3,
+  "assimil_lesson_index": 4,
   "using_french_lesson_index": 0,
   "phrasal_card_index": 0,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "pending_task": "TROISIÈME LEÇON : Au café",
-    "last_delivery_timestamp": "2026-12-24T17:45:46.772552+05:30"
+    "pending_task": "QUATRIÈME LEÇON : Au café (II)",
+    "last_delivery_timestamp": "2026-12-24T18:15:43.381553+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-24_17",
+  "last_delivered_slot": "2026-12-24_18",
   "last_nudge_slot": "2026-12-24_18"
 }
