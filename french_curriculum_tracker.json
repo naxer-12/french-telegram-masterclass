@@ -7,7 +7,7 @@
   "start_date": "2026-12-06T09:50:00",
   "daily_cards_target": 10,
   "daily_assimil_date": "2026-12-24",
-  "daily_assimil_count": 0,
+  "daily_assimil_count": 1,
   "queue": [
     {
       "id": "new_french_with_ease",
@@ -15,7 +15,7 @@
       "level": "A0-A2",
       "total_lessons": 113,
       "completed": false,
-      "lesson_index": 2
+      "lesson_index": 3
     },
     {
       "id": "using_french",
@@ -26,17 +26,17 @@
       "lesson_index": 0
     }
   ],
-  "assimil_lesson_index": 2,
+  "assimil_lesson_index": 3,
   "using_french_lesson_index": 0,
   "phrasal_card_index": 0,
   "review_status": {
     "pending_confirmation": true,
     "chat_cards_reviewed": false,
     "anki_cards_completed": 0,
-    "pending_task": "DEUXIÈME LEÇON : Au magasin",
-    "last_delivery_timestamp": "2026-12-11T10:00:44.210938+05:30"
+    "pending_task": "TROISIÈME LEÇON : Au café",
+    "last_delivery_timestamp": "2026-12-24T17:45:46.772552+05:30"
   },
   "history": [],
-  "last_delivered_slot": "2026-12-11_10",
+  "last_delivered_slot": "2026-12-24_17",
   "last_nudge_slot": "2026-12-24_17"
 }
